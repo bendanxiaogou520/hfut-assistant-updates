@@ -1,6 +1,6 @@
 {
     "schema":  1,
-    "updatedAt":  "2026-12-04T20:24:35+08:00",
+    "updatedAt":  "2026-12-04T20:32:01+08:00",
     "apkCode":  10,
     "apkVersion":  "1.7.0",
     "apkNotes":  "新增混合双轨联网自动更新（网页秒级热更新 + APK 弹窗升级）",
@@ -12,14 +12,14 @@
                     "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.7.0/hfut-assistant-v1.7.0.apk"
                 ],
     "minApkCode":  10,
-    "webCode":  1,
-    "webVersion":  "1.7.0.1",
-    "webNotes":  "v1.7.0 基线界面（含联网自动更新）",
-    "webSha256":  "8368f74127372a139e1f3edf8c2c97e634a5694b413f25db16712dddad5c12b9",
+    "webCode":  2,
+    "webVersion":  "1.7.0.2",
+    "webNotes":  "理论力学B第二次实验调至12月24日14:00-17:30；新增课表长按增删课程与恢复",
+    "webSha256":  "c5a2774787d9a51d892c1c7e8ced690801987b3668c3b70c858b3ea3d519f857",
     "webUrls":  [
                     "https://ghfast.top/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
                     "https://gh-proxy.com/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://cdn.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-1/web/index.html",
+                    "https://cdn.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-2/web/index.html",
                     "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@main/web/index.html",
                     "https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html"
                 ]
