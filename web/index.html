@@ -2331,7 +2331,7 @@ button, input, select {
           return JSON.parse(Native.getUpdateMeta());
         }
       } catch (e) {}
-      return { apkCode: 10, apkVersion: '1.7.0', webCode: 1, webVersion: '1.7.0.1', usingOta: false };
+      return { apkCode: 11, apkVersion: '1.7.1', webCode: 1, webVersion: '1.7.1.1', usingOta: false };
     },
     checkUpdate: () => callNativeAsync('checkUpdate', [], 25000),
     applyWebUpdate: (urls, sha256, webCode, webVersion) =>
@@ -2459,7 +2459,8 @@ button, input, select {
     otaReadyNotes: '',
     otaBannerDismissed: false,
     apkDownloading: false,
-    checkingUpdate: false
+    checkingUpdate: false,
+    manualCheckPending: false
   };
 
   const $ = (id) => document.getElementById(id);
@@ -5070,8 +5071,16 @@ button, input, select {
   }
 
   async function checkAppUpdate(manual) {
-    if (!hasNative || state.checkingUpdate) return;
+    if (!hasNative) return;
+    if (state.checkingUpdate) {
+      if (manual) {
+        state.manualCheckPending = true;
+        toast('正在检查更新，请稍候…', 2000);
+      }
+      return;
+    }
     state.checkingUpdate = true;
+    state.manualCheckPending = !!manual;
     if (manual) toast('正在检查更新…', 1600);
     try {
       const res = await Bridge.checkUpdate();
@@ -5079,16 +5088,20 @@ button, input, select {
       if (!j.ok) throw new Error(j.err || '检查更新失败');
       addLog('update-check', 200, `apk=${j.currentApkCode}->${j.manifest && j.manifest.apkCode}, web=${j.currentWebCode}->${j.manifest && j.manifest.webCode}`);
       const m = j.manifest || {};
+      const isManual = !!manual || !!state.manualCheckPending;
       if (j.hasApkUpdate) {
         const ignored = Number(Bridge.loadPref('ignored_apk_code')) || 0;
         const lastPrompt = Number(Bridge.loadPref('last_apk_prompt_ts')) || 0;
-        if (manual || (Number(m.apkCode) !== ignored && Date.now() - lastPrompt > 86400000)) {
-          if (!manual) Bridge.savePref('last_apk_prompt_ts', String(Date.now()));
+        if (isManual || (Number(m.apkCode) !== ignored && Date.now() - lastPrompt > 86400000)) {
+          if (!isManual) Bridge.savePref('last_apk_prompt_ts', String(Date.now()));
           openApkUpdateModal(m);
         }
         return;
       }
       if (j.hasWebUpdate && Array.isArray(m.webUrls) && m.webUrls.length > 0) {
+        if (isManual) {
+          toast('发现新版界面 ' + (m.webVersion || ('#' + m.webCode)) + '，正在下载…', 3000);
+        }
         const applyRes = await Bridge.applyWebUpdate(m.webUrls, m.webSha256 || '', m.webCode, m.webVersion || '');
         const aj = JSON.parse(applyRes.body || '{}');
         if (!aj.ok) throw new Error(aj.err || '界面热更新失败');
@@ -5097,19 +5110,20 @@ button, input, select {
         state.otaBannerDismissed = false;
         renderOtaBanner();
         addLog('web-ota', 200, `ready webCode=${m.webCode}`);
-        if (manual) toast('新版界面已下载，点击顶部立即生效', 2600);
+        if (isManual) toast('新版界面已下载，点击顶部立即生效', 2600);
         return;
       }
-      if (manual) {
+      if (isManual) {
         toast('当前已是最新版本');
       }
     } catch (e) {
       addLog('update-check', 0, e.message || 'err');
-      if (manual) {
+      if (manual || state.manualCheckPending) {
         toast(e.message || '检查更新失败，请稍后重试', 2600);
       }
     } finally {
       state.checkingUpdate = false;
+      state.manualCheckPending = false;
     }
   }
 
@@ -5681,7 +5695,7 @@ button, input, select {
       setTimeout(() => openLoginModal(), 180);
     }
     if (hasNative) {
-      setTimeout(() => checkAppUpdate(false), 2200);
+      setTimeout(() => checkAppUpdate(false), 1000);
     }
   }
 
