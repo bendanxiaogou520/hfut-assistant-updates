@@ -3258,18 +3258,34 @@ button, input, select {
       if (rProf.code === 200 && rProf.body) {
         const doc2 = new DOMParser().parseFromString(rProf.body, 'text/html');
         Array.from(doc2.querySelectorAll('.list-group-item')).forEach(item => {
-          const strongEl = item.querySelector('div.col-md-3 strong') || item.querySelector('strong');
-          const spanEl = item.querySelector('div.col-md-6 span') || item.querySelector('span');
-          const k = cleanText(strongEl ? strongEl.textContent : '').replace(/[：:]\s*$/, '');
+          const strongEl = item.querySelector('div.col-md-3 strong');
+          const valCol = item.querySelector('div.col-md-6');
+          if (!strongEl || !valCol) return;
+          const k = cleanText(strongEl.textContent).replace(/[：:]\s*$/, '');
+          if (!k) return;
           let v = '';
+          const spanEl = valCol.querySelector('span');
           if (spanEl) {
             const own = Array.from(spanEl.childNodes)
               .filter(n => n.nodeType === 3)
               .map(n => n.textContent)
               .join(' ');
-            v = cleanText(own || spanEl.textContent);
+            v = cleanText(own);
           }
-          if (k && v) profileMap[k] = v;
+          if (!v) {
+            const inpEl = valCol.querySelector('input, textarea');
+            if (inpEl && inpEl.value) v = cleanText(inpEl.value);
+          }
+          if (!v) {
+            const colOwn = Array.from(valCol.childNodes)
+              .filter(n => n.nodeType === 3)
+              .map(n => n.textContent)
+              .join(' ');
+            v = cleanText(colOwn);
+          }
+          if (v && v !== k && !/^(修改|编辑|未填写|无|null|undefined)$/i.test(v)) {
+            profileMap[k] = v;
+          }
         });
       }
     } catch (e) {}
@@ -6319,7 +6335,8 @@ button, input, select {
     const copyRow = (label, rawVal, opts) => {
       const o = opts || {};
       const hasVal = Boolean(rawVal && String(rawVal).trim() !== '');
-      const shown = !hasVal ? '未获取' : (o.secret ? maskSecretValue(rawVal, o.isId) : String(rawVal));
+      const emptyTxt = o.emptyText || (o.secret && !o.isId ? '未设置' : '未填写');
+      const shown = !hasVal ? emptyTxt : (o.secret ? maskSecretValue(rawVal, o.isId) : String(rawVal));
       const tag = o.badge ? ` <span class="ios-pill ${o.badgeCls || ''}" style="margin-left:6px">${esc(o.badge)}</span>` : '';
       const editBtn = o.editKey
         ? `<button type="button" class="elec-switch-btn" data-pedit="${esc(o.editKey)}" style="margin-left:8px;padding:3px 9px;font-size:12px">改备忘</button>`
@@ -6459,12 +6476,25 @@ button, input, select {
     });
   }
 
+  function hasPollutedPersonCache(p) {
+    if (!p) return false;
+    return p.mobile === '手机' || p.phone === '电话' || p.email === '邮箱' || p.address === '地址' || p.postalCode === '邮编';
+  }
+
   function openPersonInfoModal() {
     state.personRevealSecrets = false;
     state.personEditKey = '';
+    const needRepair = hasPollutedPersonCache(state.personData);
+    if (needRepair) {
+      ['mobile', 'phone', 'email', 'address', 'postalCode'].forEach(k => {
+        if (state.personData && ['手机', '电话', '邮箱', '地址', '邮编'].includes(state.personData[k])) {
+          state.personData[k] = '';
+        }
+      });
+    }
     openModal('个人档案与密码本', '');
     renderPersonInfoBody();
-    if (!state.personData && Bridge.hasCookie()) {
+    if ((!state.personData || needRepair) && Bridge.hasCookie()) {
       refreshPersonInfoAction();
     }
   }
