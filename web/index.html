@@ -2506,7 +2506,10 @@ button, input, select {
     plus:     '<svg class="svg-ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
     trash:    '<svg class="svg-ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>',
     room:     '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V20"/><path d="M10 20v-4.5h4V20"/><line x1="9.5" y1="8.5" x2="10.5" y2="8.5"/><line x1="13.5" y1="8.5" x2="14.5" y2="8.5"/><line x1="9.5" y1="12" x2="10.5" y2="12"/><line x1="13.5" y1="12" x2="14.5" y2="12"/></svg>',
-    alert:    '<svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+    alert:    '<svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    eye:      '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+    eyeOff:   '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a2.8 2.8 0 0 0 3.8 3.8"/><path d="M9.9 5.2A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1"/><path d="M6.6 6.6C4 8.3 2 12 2 12s3.5 7 10 7c1.4 0 2.7-.3 3.9-.8"/></svg>',
+    copy:     '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
   };
 
   /* 车辆 25-1 班 2026 秋季额外实验 & 工训课表（48 节，与 课表.md 逐项对齐） */
@@ -2740,7 +2743,7 @@ button, input, select {
       Bridge.savePref('cred_hx_pwd', pwd);
     },
     clearAllCaches() {
-      ['student_id', 'biz_type_id', 'grades', 'program', 'exams', 'card', 'electric_room', 'electric_data', 'last_sem', 'custom_courses', 'hidden_courses', 'show_builtin_extra', 'one_token', 'room_campus', 'room_building'].forEach(k => Bridge.removePref(k));
+      ['student_id', 'biz_type_id', 'grades', 'program', 'exams', 'card', 'electric_room', 'electric_data', 'last_sem', 'custom_courses', 'hidden_courses', 'show_builtin_extra', 'one_token', 'room_campus', 'room_building', 'person_info', 'custom_net_pwd', 'custom_jwc_pwd'].forEach(k => Bridge.removePref(k));
       calcSemesterList().forEach(s => Bridge.removePref('sched_' + s.id));
     }
   };
@@ -2812,6 +2815,10 @@ button, input, select {
     roomNeedCas: false,
     roomFloorFilter: 'ALL',
     roomSearch: '',
+    personData: null,
+    personLoading: false,
+    personRevealSecrets: false,
+    personEditKey: '',
     isRefreshing: false,
     modalOpen: false,
     casExecution: 'e1s1',
@@ -3202,6 +3209,99 @@ button, input, select {
     items.sort((a, b) => a.dateTime.localeCompare(b.dateTime));
     const payload = { items, updatedAt: Date.now() };
     Store.setJson('exams', payload);
+    return payload;
+  }
+
+  async function fetchPersonInfo(studentId) {
+    const res = checkJwcResponse(
+      'person',
+      await Bridge.fetch(`${JWC}/for-std/student-info/info/${studentId}`)
+    );
+    if (res.code !== 200 || !res.body) {
+      throw new Error('个人档案返回异常 (HTTP ' + res.code + ')');
+    }
+    const doc = new DOMParser().parseFromString(res.body, 'text/html');
+    const cleanText = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+
+    let sidFound = '';
+    let nameFound = '';
+    let idCardFound = '';
+    Array.from(doc.querySelectorAll('li.list-group-item')).forEach(li => {
+      const txt = cleanText(li.textContent);
+      const spans = li.querySelectorAll('span');
+      const val = spans.length ? cleanText(spans[spans.length - 1].textContent) : '';
+      if (!val) return;
+      if (!sidFound && txt.includes('学号')) sidFound = val;
+      else if (!nameFound && txt.includes('中文姓名')) nameFound = val;
+      else if (!idCardFound && txt.includes('证件号')) idCardFound = val;
+    });
+
+    const dlEls = Array.from(doc.querySelectorAll('dl dt, dl dd'));
+    const infoMap = {};
+    const ddVals = [];
+    for (let i = 0; i + 1 < dlEls.length; i += 2) {
+      const k = cleanText(dlEls[i].textContent).replace(/[：:]\s*$/, '');
+      const v = cleanText(dlEls[i + 1].textContent);
+      if (k) infoMap[k] = v;
+      ddVals.push(v);
+    }
+    const pickInfo = (re, fallbackIdx) => {
+      for (const [k, v] of Object.entries(infoMap)) {
+        if (re.test(k) && v) return v;
+      }
+      return (fallbackIdx != null && dlEls[fallbackIdx]) ? cleanText(dlEls[fallbackIdx].textContent) : '';
+    };
+
+    const profileMap = {};
+    try {
+      const rProf = checkJwcResponse('profile', await Bridge.fetch(`${JWC}/my/profile`));
+      if (rProf.code === 200 && rProf.body) {
+        const doc2 = new DOMParser().parseFromString(rProf.body, 'text/html');
+        Array.from(doc2.querySelectorAll('.list-group-item')).forEach(item => {
+          const strongEl = item.querySelector('div.col-md-3 strong') || item.querySelector('strong');
+          const spanEl = item.querySelector('div.col-md-6 span') || item.querySelector('span');
+          const k = cleanText(strongEl ? strongEl.textContent : '').replace(/[：:]\s*$/, '');
+          let v = '';
+          if (spanEl) {
+            const own = Array.from(spanEl.childNodes)
+              .filter(n => n.nodeType === 3)
+              .map(n => n.textContent)
+              .join(' ');
+            v = cleanText(own || spanEl.textContent);
+          }
+          if (k && v) profileMap[k] = v;
+        });
+      }
+    } catch (e) {}
+
+    const payload = {
+      name: nameFound,
+      sid: sidFound || Store.getSid(),
+      chineseId: idCardFound,
+      studyType: pickInfo(/培养类型|学生类别|培养层次/, 9),
+      department: pickInfo(/院系|学院/, 11),
+      major: pickInfo(/^专业$/, 13),
+      majorDirection: pickInfo(/专业方向/, 15),
+      className: pickInfo(/班级|行政班/, 17),
+      campus: pickInfo(/校区/, 19),
+      status: pickInfo(/学籍状态/, 21),
+      program: pickInfo(/培养方案/, 23),
+      studyTime: pickInfo(/学制/, 37),
+      startDate: pickInfo(/入学日期|入校时间|入学时间/, 39),
+      home: pickInfo(/生源地|籍贯/, 81),
+      endDate: pickInfo(/预计毕业|毕业日期|毕业时间/, 87),
+      gender: profileMap['性别'] || '',
+      politicalStatus: profileMap['政治面貌'] || '',
+      mobile: profileMap['手机'] || '',
+      phone: profileMap['电话'] || '',
+      email: profileMap['邮箱'] || '',
+      address: profileMap['地址'] || '',
+      postalCode: profileMap['邮编'] || '',
+      updatedAt: Date.now()
+    };
+
+    Store.setJson('person_info', payload);
+    state.personData = payload;
     return payload;
   }
 
@@ -6035,6 +6135,7 @@ button, input, select {
       `</div>` +
       `<div class="sheet-group">` +
         `<div class="ios-row ios-row-tap" id="setCheckUpdate"><span style="color:var(--tint);font-size:15.5px;font-weight:500">检查更新</span>${updBadgeHtml}${ICONS.chevRight}</div>` +
+        `<div class="ios-row ios-row-tap" id="setPersonInfo"><span style="color:var(--tint);font-size:15.5px;font-weight:500">个人档案与密码本</span>${ICONS.chevRight}</div>` +
         (meta.usingOta ? `<div class="ios-row ios-row-tap" id="setResetOta"><span style="color:var(--label);font-size:15.5px;font-weight:500">恢复安装包内置界面</span>${ICONS.chevRight}</div>` : '') +
         `<div class="ios-row ios-row-tap" id="setReloginJwc"><span style="color:var(--tint);font-size:15.5px;font-weight:500">重新登录教务（刷验证码）</span>${ICONS.chevRight}</div>` +
         `<div class="ios-row ios-row-tap" id="setSwitchCard"><span style="color:var(--tint);font-size:15.5px;font-weight:500">切换校园卡账号</span>${ICONS.chevRight}</div>` +
@@ -6067,6 +6168,9 @@ button, input, select {
     $('setCheckUpdate').onclick = () => {
       closeModal();
       checkAppUpdate(true);
+    };
+    $('setPersonInfo').onclick = () => {
+      openPersonInfoModal();
     };
     const resetOtaBtn = $('setResetOta');
     if (resetOtaBtn) {
@@ -6125,6 +6229,9 @@ button, input, select {
       state.roomNeedCas = false;
       state.roomFloorFilter = 'ALL';
       state.roomSearch = '';
+      state.personData = null;
+      state.personRevealSecrets = false;
+      state.personEditKey = '';
       closeModal();
       renderAll();
       toast('已清空全部缓存与凭证');
@@ -6139,6 +6246,227 @@ button, input, select {
       if (Bridge.copyText(txt)) toast('已复制诊断日志');
       else toast('请展开后长按选择复制');
     };
+  }
+
+  function deriveDefaultCardPwd(idNo) {
+    const s = String(idNo || '').trim();
+    if (s.length < 7) return s.length >= 6 ? s.slice(-6) : '';
+    const seven = s.slice(-7);
+    return /[Xx]$/.test(seven) ? seven.slice(0, 6) : seven.slice(-6);
+  }
+
+  function deriveDefaultNetPwd(idNo, campus) {
+    const s = String(idNo || '').trim();
+    if (!s) return '';
+    if (String(campus || '').includes('宣城')) return deriveDefaultCardPwd(s);
+    return s.length >= 6 ? s.slice(-6) : '';
+  }
+
+  function maskSecretValue(val, isIdCard) {
+    const s = String(val || '').trim();
+    if (!s) return '';
+    if (state.personRevealSecrets) return s;
+    if (isIdCard && s.length >= 10) {
+      return s.slice(0, 4) + '••••••••••' + s.slice(-4);
+    }
+    return '••••••••';
+  }
+
+  async function refreshPersonInfoAction() {
+    if (state.personLoading) return;
+    state.personLoading = true;
+    renderPersonInfoBody();
+    try {
+      await withJwcAutoRenew(async () => {
+        const studentId = await fetchStudentId(false);
+        await fetchPersonInfo(studentId);
+      });
+      toast('个人档案已更新');
+    } catch (e) {
+      if (e && e.message === 'SESSION_EXPIRED') {
+        openLoginModal('教务会话已过期，重新验证后即可同步个人档案。');
+        return;
+      }
+      toast((e && e.message) || '个人档案拉取失败');
+    } finally {
+      state.personLoading = false;
+      if (state.modalOpen && $('modalTitle') && $('modalTitle').textContent === '个人档案与密码本') {
+        renderPersonInfoBody();
+      }
+    }
+  }
+
+  function renderPersonInfoBody() {
+    const bodyEl = $('modalBody');
+    if (!bodyEl) return;
+
+    const p = state.personData;
+    const sid = (p && p.sid) || Store.getSid() || '';
+    const mail = sid ? `${sid}@mail.hfut.edu.cn` : '';
+    const casPwd = Store.getPwd() || '';
+    const hxStored = Store.getHxPwd() || '';
+    const hxDefault = p && p.chineseId ? deriveDefaultCardPwd(p.chineseId) : '';
+    const hxVal = hxStored || hxDefault;
+    const hxIsDefault = !hxStored && !!hxDefault;
+
+    const netStored = Bridge.loadPref('custom_net_pwd') || '';
+    const netDefault = p && p.chineseId ? deriveDefaultNetPwd(p.chineseId, p.campus) : '';
+    const netVal = netStored || netDefault;
+    const netIsDefault = !netStored && !!netDefault;
+
+    const jwcMemo = Bridge.loadPref('custom_jwc_pwd') || '';
+
+    const copyRow = (label, rawVal, opts) => {
+      const o = opts || {};
+      const hasVal = Boolean(rawVal && String(rawVal).trim() !== '');
+      const shown = !hasVal ? '未获取' : (o.secret ? maskSecretValue(rawVal, o.isId) : String(rawVal));
+      const tag = o.badge ? ` <span class="ios-pill ${o.badgeCls || ''}" style="margin-left:6px">${esc(o.badge)}</span>` : '';
+      const editBtn = o.editKey
+        ? `<button type="button" class="elec-switch-btn" data-pedit="${esc(o.editKey)}" style="margin-left:8px;padding:3px 9px;font-size:12px">改备忘</button>`
+        : '';
+      const editorRow = o.editKey && state.personEditKey === o.editKey
+        ? `<div class="sheet-kv-row" style="gap:8px;background:var(--fill-2)">` +
+            `<input class="ios-input" id="personEditInput" type="text" value="${esc(o.editRaw || '')}" placeholder="输入${esc(label)}（留空恢复默认）" style="flex:1;height:36px;font-size:14px">` +
+            `<button type="button" class="ios-btn ios-btn-sm" id="btnSavePersonEdit" style="height:34px;padding:0 12px">保存</button>` +
+          `</div>`
+        : '';
+      return `<div class="sheet-kv-row ${hasVal ? 'ios-row-tap' : ''}" ${hasVal ? `data-pcopy="${esc(rawVal)}" data-plbl="${esc(label)}"` : ''}>` +
+          `<span class="sheet-kv-k">${esc(label)}${tag}</span>` +
+          `<span class="sheet-kv-v tnum" style="display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0">` +
+            `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;${hasVal ? '' : 'color:var(--label-3)'}">${esc(shown)}</span>` +
+            editBtn +
+          `</span>` +
+        `</div>` + editorRow;
+    };
+
+    const topTools =
+      `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">` +
+        `<button type="button" class="ios-btn ios-btn-secondary ios-btn-sm" id="btnToggleSecrets" style="display:inline-flex;align-items:center;gap:5px">` +
+          `${state.personRevealSecrets ? ICONS.eyeOff : ICONS.eye}<span>${state.personRevealSecrets ? '隐藏敏感信息' : '显示密码与证件'}</span>` +
+        `</button>` +
+        `<button type="button" class="ios-btn ios-btn-sm" id="btnRefreshPerson" ${state.personLoading ? 'disabled' : ''}>${state.personLoading ? '同步中…' : (p ? '刷新档案' : '拉取档案')}</button>` +
+      `</div>`;
+
+    const sec1 =
+      `<div class="group-header"><span>账号信息（点击行即可复制）</span></div>` +
+      `<div class="sheet-group">` +
+        copyRow('姓名', p && p.name) +
+        copyRow('学号', sid) +
+        copyRow('校园邮箱', mail) +
+        copyRow('身份证号', p && p.chineseId, { secret: true, isId: true }) +
+      `</div>`;
+
+    const sec2 =
+      `<div class="group-header"><span>校内网站密码本（仅存本机）</span></div>` +
+      `<div class="sheet-group">` +
+        copyRow('CAS 统一认证', casPwd, { secret: true, badge: casPwd ? '已登录保存' : '', badgeCls: 'ok' }) +
+        copyRow('校园卡密码', hxVal, { secret: true, badge: hxIsDefault ? '默认初始' : (hxStored ? '已保存' : '') }) +
+        copyRow('校园网密码', netVal, { secret: true, badge: netIsDefault ? '默认初始' : (netStored ? '自定义' : ''), editKey: 'custom_net_pwd', editRaw: netStored }) +
+        copyRow('教务/其他备忘', jwcMemo, { secret: true, badge: jwcMemo ? '自定义' : '', editKey: 'custom_jwc_pwd', editRaw: jwcMemo }) +
+      `</div>`;
+
+    let sec345 = '';
+    if (!p && state.personLoading) {
+      sec345 = `<div class="empty-state" style="padding:26px 12px"><div class="empty-title">正在同步学籍档案…</div><div class="empty-desc">正在从教务系统读取你的院系、学籍与联系信息。</div></div>`;
+    } else if (!p) {
+      sec345 = `<div class="empty-state" style="padding:26px 12px"><div class="empty-title">尚未同步学籍档案</div><div class="empty-desc">点击右上角「拉取档案」即可获取院系、班级、身份证号与个人联系信息。</div></div>`;
+    } else {
+      const studyDur = p.studyTime ? `${p.studyTime} 年` : '';
+      const dateSpan = (p.startDate || p.endDate) ? `${p.startDate || '--'} 至 ${p.endDate || '--'}` : '';
+      sec345 =
+        `<div class="group-header"><span>就读信息</span></div>` +
+        `<div class="sheet-group">` +
+          copyRow('校区', p.campus) +
+          copyRow('学院', p.department) +
+          copyRow('专业', p.major) +
+          (p.majorDirection ? copyRow('专业方向', p.majorDirection) : '') +
+          copyRow('班级', p.className) +
+        `</div>` +
+        `<div class="group-header"><span>学籍信息</span></div>` +
+        `<div class="sheet-group">` +
+          copyRow('培养类型', p.studyType) +
+          copyRow('学籍状态', p.status) +
+          copyRow('学制', studyDur) +
+          copyRow('在校时间', dateSpan) +
+          copyRow('培养方案', p.program) +
+          copyRow('生源地', p.home) +
+        `</div>` +
+        `<div class="group-header"><span>私人档案</span></div>` +
+        `<div class="sheet-group">` +
+          copyRow('性别', p.gender) +
+          copyRow('政治面貌', p.politicalStatus) +
+          copyRow('手机号', p.mobile, { secret: true }) +
+          (p.phone ? copyRow('联系电话', p.phone, { secret: true }) : '') +
+          copyRow('个人邮箱', p.email) +
+          copyRow('家庭住址', p.address, { secret: true }) +
+          copyRow('邮编', p.postalCode) +
+        `</div>`;
+    }
+
+    bodyEl.innerHTML = topTools + sec1 + sec2 + sec345;
+
+    const btnTog = $('btnToggleSecrets');
+    if (btnTog) {
+      btnTog.onclick = () => {
+        state.personRevealSecrets = !state.personRevealSecrets;
+        renderPersonInfoBody();
+      };
+    }
+    const btnRef = $('btnRefreshPerson');
+    if (btnRef) {
+      btnRef.onclick = () => refreshPersonInfoAction();
+    }
+
+    Array.from(bodyEl.querySelectorAll('[data-pedit]')).forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const k = btn.dataset.pedit;
+        state.personEditKey = (state.personEditKey === k) ? '' : k;
+        renderPersonInfoBody();
+        const inp = $('personEditInput');
+        if (inp) inp.focus();
+      };
+    });
+
+    const saveEditBtn = $('btnSavePersonEdit');
+    if (saveEditBtn) {
+      saveEditBtn.onclick = (e) => {
+        e.stopPropagation();
+        const inp = $('personEditInput');
+        const val = inp ? inp.value.trim() : '';
+        if (state.personEditKey) {
+          if (val) Bridge.savePref(state.personEditKey, val);
+          else Bridge.removePref(state.personEditKey);
+        }
+        state.personEditKey = '';
+        toast(val ? '已保存到本机密码本' : '已清除自定义备忘');
+        renderPersonInfoBody();
+      };
+    }
+
+    Array.from(bodyEl.querySelectorAll('[data-pcopy]')).forEach(row => {
+      row.onclick = () => {
+        const val = row.dataset.pcopy;
+        const lbl = row.dataset.plbl || '内容';
+        if (!val) return;
+        if (Bridge.copyText(val)) {
+          Bridge.haptic();
+          toast(`已复制${lbl}`);
+        } else {
+          toast('请显示后手动选择复制');
+        }
+      };
+    });
+  }
+
+  function openPersonInfoModal() {
+    state.personRevealSecrets = false;
+    state.personEditKey = '';
+    openModal('个人档案与密码本', '');
+    renderPersonInfoBody();
+    if (!state.personData && Bridge.hasCookie()) {
+      refreshPersonInfoAction();
+    }
   }
 
   async function openDormPickerModal() {
@@ -6692,6 +7020,7 @@ button, input, select {
     state.cardData = Store.getJson('card');
     state.electricRoom = Store.getJson('electric_room');
     state.electricData = Store.getJson('electric_data');
+    state.personData = Store.getJson('person_info');
     state.roomCampus = Bridge.loadPref('room_campus') || '02';
     state.roomBuildingCode = Bridge.loadPref('room_building') || '';
 

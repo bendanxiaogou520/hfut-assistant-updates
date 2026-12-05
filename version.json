@@ -1,6 +1,6 @@
 {
     "schema":  1,
-    "updatedAt":  "2026-12-05T23:47:16+08:00",
+    "updatedAt":  "2026-12-06T00:11:31+08:00",
     "apkCode":  13,
     "apkVersion":  "1.8.0",
     "apkNotes":  "v1.8.0 大版本更新：\n1. 新增「空教室」实时查询（支持翡翠湖/屯溪路/宣城按教学楼与楼层筛选，复用教务统一认证免二次登录）\n2. 校园卡月度统计新增 Apple Health 风格「干饭与消费洞察」\n3. 寝室电费新增「预计可用天数」与低电量红/橙预警\n4. 新增右上角设置更新红点与检查更新新版本提示，优化后台切回自动检查",
@@ -12,15 +12,15 @@
                     "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.8.0/hfut-assistant-v1.8.0.apk"
                 ],
     "minApkCode":  10,
-    "webCode":  5,
-    "webVersion":  "1.8.0.5",
-    "webNotes":  "v1.8.0：新增空教室实时查询、校园卡干饭消费洞察、寝室电费可用天数与低电量提醒、设置更新红点提示",
-    "webSha256":  "6346260f92e96be208ab07471d90c9c603d9bc4c0258ba4184d1103afaa4077c",
+    "webCode":  6,
+    "webVersion":  "1.8.0.6",
+    "webNotes":  "新增「个人档案与密码本」：在「账号与设置」中查看学籍信息、校园邮箱与各校内系统初始/已存密码（默认打码，点击复制）",
+    "webSha256":  "09d22efd8a0f87b591a74d2c560e933aa89818c01c49d8be86be4709e3e9560f",
     "webUrls":  [
                     "https://gh-proxy.org/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-5/web/index.html",
+                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-6/web/index.html",
                     "https://gh-proxy.com/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-5/web/index.html",
+                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-6/web/index.html",
                     "https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html"
                 ]
 }
