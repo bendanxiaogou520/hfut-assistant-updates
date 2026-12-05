@@ -6164,6 +6164,10 @@ button, input, select {
           `<button id="btnCopyDiag" style="border:none;background:transparent;color:var(--tint);font-size:13px;font-weight:500;padding:4px 0">复制日志</button>` +
         `</div>` +
         `<div class="diag-log" id="diagLogArea" style="display:${state.diagExpanded ? 'block' : 'none'}">${esc(diagLogs.join('\n') || '暂无网络请求记录')}</div>` +
+      `</div>` +
+      `<div style="margin-top:14px;padding:10px 6px 2px;text-align:center;font-size:12px;line-height:1.55;color:var(--label-2)">` +
+        `开源致谢：部分校园只读接口参考自 <span style="color:var(--label);font-weight:500">聚在工大 (Chiu-xaH/HFUT-Schedule)</span><br>` +
+        `遵循 Apache-2.0 协议 · 仅作校园只读查询，免费非商用` +
       `</div>`;
 
     openModal('账号与设置', html);

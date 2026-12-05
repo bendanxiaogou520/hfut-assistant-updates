@@ -1,6 +1,6 @@
 {
     "schema":  1,
-    "updatedAt":  "2026-12-06T00:25:38+08:00",
+    "updatedAt":  "2026-12-06T00:57:16+08:00",
     "apkCode":  13,
     "apkVersion":  "1.8.0",
     "apkNotes":  "v1.8.0 大版本更新：\n1. 新增「空教室」实时查询（支持翡翠湖/屯溪路/宣城按教学楼与楼层筛选，复用教务统一认证免二次登录）\n2. 校园卡月度统计新增 Apple Health 风格「干饭与消费洞察」\n3. 寝室电费新增「预计可用天数」与低电量红/橙预警\n4. 新增右上角设置更新红点与检查更新新版本提示，优化后台切回自动检查",
@@ -12,15 +12,15 @@
                     "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.8.0/hfut-assistant-v1.8.0.apk"
                 ],
     "minApkCode":  10,
-    "webCode":  8,
-    "webVersion":  "1.8.0.8",
-    "webNotes":  "精简「账号与设置」菜单，移除「恢复安装包内置界面」选项",
-    "webSha256":  "cbc01394b65262254766119e83dec2384bdcaeaa291a2c7a6f3e2b8c6f4720c4",
+    "webCode":  9,
+    "webVersion":  "1.8.0.9",
+    "webNotes":  "在「账号与设置」底部增加对「聚在工大 (Chiu-xaH/HFUT-Schedule)」的开源致谢与 Apache-2.0 协议声明",
+    "webSha256":  "e71db647f9348523b3940a5eface861a869df9a31f7036b0a020cb253661b236",
     "webUrls":  [
                     "https://gh-proxy.org/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-8/web/index.html",
+                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-9/web/index.html",
                     "https://gh-proxy.com/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-8/web/index.html",
+                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-9/web/index.html",
                     "https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html"
                 ]
 }
