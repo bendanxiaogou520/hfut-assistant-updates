@@ -1,26 +1,26 @@
 {
     "schema":  1,
-    "updatedAt":  "2026-12-04T20:43:57+08:00",
-    "apkCode":  11,
-    "apkVersion":  "1.7.1",
-    "apkNotes":  "1. 升级多线路并发竞速自动更新引擎（1~2秒极速检测）\n2. 理论力学B第二次实验调至12月24日14:00-17:30\n3. 新增课表长按增删课程与恢复",
-    "apkSha256":  "a2d565c7831e780a00b91fffbf24b507ff62a20cf46cfb1c43740e4b06da2c34",
-    "apkSize":  2460944,
+    "updatedAt":  "2026-12-05T18:00:53+08:00",
+    "apkCode":  12,
+    "apkVersion":  "1.7.2",
+    "apkNotes":  "v1.7.2：支持在「账号与设置」中手动切换浅色/深色主题（状态栏同步适配），不再跟随手机系统",
+    "apkSha256":  "dda5bee83bffd57a2be8765ea749e13299af5577b3f2236732a049a84fea010c",
+    "apkSize":  2465284,
     "apkUrls":  [
-                    "https://gh-proxy.org/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.7.1/hfut-assistant-v1.7.1.apk",
-                    "https://gh-proxy.com/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.7.1/hfut-assistant-v1.7.1.apk",
-                    "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.7.1/hfut-assistant-v1.7.1.apk"
+                    "https://gh-proxy.org/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.7.2/hfut-assistant-v1.7.2.apk",
+                    "https://gh-proxy.com/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.7.2/hfut-assistant-v1.7.2.apk",
+                    "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.7.2/hfut-assistant-v1.7.2.apk"
                 ],
     "minApkCode":  10,
-    "webCode":  2,
-    "webVersion":  "1.7.1.2",
-    "webNotes":  "理论力学B第二次实验调至12月24日14:00-17:30；新增课表长按增删课程与恢复",
-    "webSha256":  "6d014c4f67e75d5288749ee542acaa906c2b49e997c9f7a351f678d201af7f62",
+    "webCode":  3,
+    "webVersion":  "1.7.2.3",
+    "webNotes":  "新增手动切换浅色/深色主题，不再跟随手机系统",
+    "webSha256":  "6e0ea72e66df19505db94cc982f33078d701ab525fc60f38c0e8a0300394f956",
     "webUrls":  [
                     "https://gh-proxy.org/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-2/web/index.html",
+                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-3/web/index.html",
                     "https://gh-proxy.com/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-2/web/index.html",
+                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-3/web/index.html",
                     "https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html"
                 ]
 }

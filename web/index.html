@@ -9,6 +9,7 @@
    Apple iOS HIG 官方语义色板
    ======================================================== */
 :root {
+  color-scheme: light;
   --bg: #F2F2F7;
   --surface: #FFFFFF;
   --surface-elevated: #FFFFFF;
@@ -43,40 +44,39 @@
   --ev7-bar: #A2845E; --ev7-bg: rgba(162, 132, 94, 0.13);  --ev7-fg: #6E5638;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --surface: #1C1C1E;
-    --surface-elevated: #2C2C2E;
-    --sheet-bg: #1C1C1E;
-    --sheet-card: #2C2C2E;
-    --fill: rgba(120, 120, 128, 0.24);
-    --fill-2: rgba(120, 120, 128, 0.16);
-    --sep: rgba(84, 84, 88, 0.48);
-    --label: #FFFFFF;
-    --label-2: rgba(235, 235, 245, 0.60);
-    --label-3: rgba(235, 235, 245, 0.32);
-    --tint: #0A84FF;
-    --tint-soft: rgba(10, 132, 255, 0.18);
-    --red: #FF453A;
-    --red-soft: rgba(255, 69, 58, 0.18);
-    --green: #30D158;
-    --green-soft: rgba(48, 209, 88, 0.18);
-    --orange: #FF9F0A;
-    --orange-soft: rgba(255, 159, 10, 0.18);
-    --glass: rgba(0, 0, 0, 0.78);
-    --glass-bar: rgba(22, 22, 24, 0.84);
-    --mask: rgba(0, 0, 0, 0.56);
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #1C1C1E;
+  --surface-elevated: #2C2C2E;
+  --sheet-bg: #1C1C1E;
+  --sheet-card: #2C2C2E;
+  --fill: rgba(120, 120, 128, 0.24);
+  --fill-2: rgba(120, 120, 128, 0.16);
+  --sep: rgba(84, 84, 88, 0.48);
+  --label: #FFFFFF;
+  --label-2: rgba(235, 235, 245, 0.60);
+  --label-3: rgba(235, 235, 245, 0.32);
+  --tint: #0A84FF;
+  --tint-soft: rgba(10, 132, 255, 0.18);
+  --red: #FF453A;
+  --red-soft: rgba(255, 69, 58, 0.18);
+  --green: #30D158;
+  --green-soft: rgba(48, 209, 88, 0.18);
+  --orange: #FF9F0A;
+  --orange-soft: rgba(255, 159, 10, 0.18);
+  --glass: rgba(0, 0, 0, 0.78);
+  --glass-bar: rgba(22, 22, 24, 0.84);
+  --mask: rgba(0, 0, 0, 0.56);
 
-    --ev0-bar: #0A84FF; --ev0-bg: rgba(10, 132, 255, 0.22);  --ev0-fg: #A8D4FF;
-    --ev1-bar: #30D158; --ev1-bg: rgba(48, 209, 88, 0.21);   --ev1-fg: #A3ECC0;
-    --ev2-bar: #FF9F0A; --ev2-bg: rgba(255, 159, 10, 0.22);  --ev2-fg: #FFD394;
-    --ev3-bar: #BF5AF2; --ev3-bg: rgba(191, 90, 242, 0.22);  --ev3-fg: #E3B8FA;
-    --ev4-bar: #FF375F; --ev4-bg: rgba(255, 55, 95, 0.22);   --ev4-fg: #FFB3C2;
-    --ev5-bar: #64D2FF; --ev5-bg: rgba(100, 210, 255, 0.20); --ev5-fg: #B8ECFF;
-    --ev6-bar: #5E5CE6; --ev6-bg: rgba(94, 92, 230, 0.24);   --ev6-fg: #C0BFFF;
-    --ev7-bar: #AC8E68; --ev7-bg: rgba(172, 142, 104, 0.22); --ev7-fg: #E6D2B8;
-  }
+  --ev0-bar: #0A84FF; --ev0-bg: rgba(10, 132, 255, 0.22);  --ev0-fg: #A8D4FF;
+  --ev1-bar: #30D158; --ev1-bg: rgba(48, 209, 88, 0.21);   --ev1-fg: #A3ECC0;
+  --ev2-bar: #FF9F0A; --ev2-bg: rgba(255, 159, 10, 0.22);  --ev2-fg: #FFD394;
+  --ev3-bar: #BF5AF2; --ev3-bg: rgba(191, 90, 242, 0.22);  --ev3-fg: #E3B8FA;
+  --ev4-bar: #FF375F; --ev4-bg: rgba(255, 55, 95, 0.22);   --ev4-fg: #FFB3C2;
+  --ev5-bar: #64D2FF; --ev5-bg: rgba(100, 210, 255, 0.20); --ev5-fg: #B8ECFF;
+  --ev6-bar: #5E5CE6; --ev6-bg: rgba(94, 92, 230, 0.24);   --ev6-fg: #C0BFFF;
+  --ev7-bar: #AC8E68; --ev7-bg: rgba(172, 142, 104, 0.22); --ev7-fg: #E6D2B8;
 }
 
 * {
@@ -335,26 +335,24 @@ button, input, select {
   font-weight: 600;
 }
 
-@media (prefers-color-scheme: dark) {
-  .tabbar {
-    background: linear-gradient(180deg, rgba(50, 50, 56, 0.68) 0%, rgba(28, 28, 32, 0.58) 100%);
-    -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.12);
-    backdrop-filter: blur(28px) saturate(200%) brightness(1.12);
-    border-color: rgba(255, 255, 255, 0.16);
-    box-shadow:
-      0 14px 36px rgba(0, 0, 0, 0.50),
-      0 2px 10px rgba(0, 0, 0, 0.30),
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.24),
-      inset 0 -1px 1px rgba(0, 0, 0, 0.35);
-  }
+:root[data-theme="dark"] .tabbar {
+  background: linear-gradient(180deg, rgba(50, 50, 56, 0.68) 0%, rgba(28, 28, 32, 0.58) 100%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.12);
+  backdrop-filter: blur(28px) saturate(200%) brightness(1.12);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.50),
+    0 2px 10px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.35);
+}
 
-  .tabbar-pill {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.10) 100%);
-    box-shadow:
-      0 3px 12px rgba(0, 0, 0, 0.28),
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
-      inset 0 -0.5px 0.5px rgba(0, 0, 0, 0.22);
-  }
+:root[data-theme="dark"] .tabbar-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.10) 100%);
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+    inset 0 -0.5px 0.5px rgba(0, 0, 0, 0.22);
 }
 
 /* ========================================================
@@ -1134,70 +1132,68 @@ button, input, select {
   font-weight: 600;
 }
 
-@media (prefers-color-scheme: dark) {
-  .wallet-card {
-    color: #FFFFFF;
-    background: linear-gradient(145deg, #32343A 0%, #1E1F24 52%, #131417 100%);
-    box-shadow:
-      0 12px 30px rgba(0, 0, 0, 0.36),
-      inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  }
+:root[data-theme="dark"] .wallet-card {
+  color: #FFFFFF;
+  background: linear-gradient(145deg, #32343A 0%, #1E1F24 52%, #131417 100%);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.36),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
 
-  .wallet-card::before {
-    opacity: 0.14;
-  }
+:root[data-theme="dark"] .wallet-card::before {
+  opacity: 0.14;
+}
 
-  .wallet-card::after {
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
-  }
+:root[data-theme="dark"] .wallet-card::after {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+}
 
-  .wallet-brand {
-    color: rgba(255, 255, 255, 0.92);
-  }
+:root[data-theme="dark"] .wallet-brand {
+  color: rgba(255, 255, 255, 0.92);
+}
 
-  .wallet-emblem {
-    filter: brightness(0) invert(1);
-    opacity: 0.92;
-  }
+:root[data-theme="dark"] .wallet-emblem {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
 
-  .wallet-watermark {
-    filter: brightness(0) invert(1);
-    opacity: 0.065;
-  }
+:root[data-theme="dark"] .wallet-watermark {
+  filter: brightness(0) invert(1);
+  opacity: 0.065;
+}
 
-  .wallet-badge {
-    font-weight: 500;
-    background: rgba(255, 255, 255, 0.14);
-    color: rgba(255, 255, 255, 0.90);
-    border-color: transparent;
-  }
+:root[data-theme="dark"] .wallet-badge {
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.90);
+  border-color: transparent;
+}
 
-  .wallet-badge-btn {
-    background: rgba(10, 132, 255, 0.24);
-    color: #64B5FF;
-    border-color: rgba(10, 132, 255, 0.32);
-  }
+:root[data-theme="dark"] .wallet-badge-btn {
+  background: rgba(10, 132, 255, 0.24);
+  color: #64B5FF;
+  border-color: rgba(10, 132, 255, 0.32);
+}
 
-  .wallet-bal-lbl {
-    color: rgba(255, 255, 255, 0.56);
-  }
+:root[data-theme="dark"] .wallet-bal-lbl {
+  color: rgba(255, 255, 255, 0.56);
+}
 
-  .wallet-bal-num {
-    color: #FFFFFF;
-  }
+:root[data-theme="dark"] .wallet-bal-num {
+  color: #FFFFFF;
+}
 
-  .wallet-bal-num small {
-    opacity: 0.82;
-  }
+:root[data-theme="dark"] .wallet-bal-num small {
+  opacity: 0.82;
+}
 
-  .wallet-sub-right {
-    color: rgba(255, 255, 255, 0.60);
-  }
+:root[data-theme="dark"] .wallet-sub-right {
+  color: rgba(255, 255, 255, 0.60);
+}
 
-  .wallet-sub-right b {
-    color: rgba(255, 255, 255, 0.92);
-  }
+:root[data-theme="dark"] .wallet-sub-right b {
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .tx-row {
@@ -1493,10 +1489,8 @@ button, input, select {
   text-align: center;
 }
 
-@media (prefers-color-scheme: dark) {
-  .toast {
-    background: rgba(58, 58, 62, 0.92);
-  }
+:root[data-theme="dark"] .toast {
+  background: rgba(58, 58, 62, 0.92);
 }
 
 .toast.show {
@@ -1513,6 +1507,17 @@ button, input, select {
 
 .ios-seg.seg-tight {
   margin-bottom: 12px;
+}
+
+.ios-seg.theme-seg {
+  width: 132px;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.ios-seg.theme-seg .ios-seg-btn {
+  height: 28px;
+  font-size: 13px;
 }
 
 .ios-search-wrap {
@@ -1717,10 +1722,8 @@ button, input, select {
   background: rgba(0, 122, 255, 0.44);
 }
 
-@media (prefers-color-scheme: dark) {
-  .chart-bar.nonzero {
-    background: rgba(10, 132, 255, 0.48);
-  }
+:root[data-theme="dark"] .chart-bar.nonzero {
+  background: rgba(10, 132, 255, 0.48);
 }
 
 .chart-col.active .chart-bar {
@@ -2076,6 +2079,14 @@ button, input, select {
   margin-top: 8px;
 }
 </style>
+<script>
+(function(){
+  var m = '';
+  try { if (window.Native && Native.loadPref) m = Native.loadPref('theme_mode') || ''; } catch (e) {}
+  if (!m) { try { m = localStorage.getItem('hfut_theme_mode') || ''; } catch (e) {} }
+  document.documentElement.dataset.theme = (m === 'dark') ? 'dark' : 'light';
+})();
+</script>
 </head>
 <body>
 
@@ -2308,6 +2319,13 @@ button, input, select {
         localStorage.removeItem('hfut_' + k);
       } catch (e) {}
     },
+    setThemeMode: (mode) => {
+      const m = mode === 'dark' ? 'dark' : 'light';
+      Bridge.savePref('theme_mode', m);
+      try {
+        if (hasNative && Native.setThemeMode) Native.setThemeMode(m);
+      } catch (e) {}
+    },
     copyText: (t) => {
       if (hasNative && Native.copyText) return !!Native.copyText(t);
       return false;
@@ -2331,7 +2349,7 @@ button, input, select {
           return JSON.parse(Native.getUpdateMeta());
         }
       } catch (e) {}
-      return { apkCode: 11, apkVersion: '1.7.1', webCode: 1, webVersion: '1.7.1.1', usingOta: false };
+      return { apkCode: 12, apkVersion: '1.7.2', webCode: 3, webVersion: '1.7.2.3', usingOta: false };
     },
     checkUpdate: () => callNativeAsync('checkUpdate', [], 25000),
     applyWebUpdate: (urls, sha256, webCode, webVersion) =>
@@ -2421,6 +2439,7 @@ button, input, select {
      ======================================================== */
   const state = {
     activeTab: 'schedule',
+    themeMode: 'light',
     semesterId: null,
     currentWeek: 1,
     todayWeek: 1,
@@ -5142,6 +5161,15 @@ button, input, select {
         `<div class="sheet-kv-row"><span class="sheet-kv-k">版本</span><span class="sheet-kv-v tnum">${esc(verText)}${meta.usingOta ? ' <span class="ios-pill tint">已热更新</span>' : ''}</span></div>` +
       `</div>` +
       `<div class="sheet-group">` +
+        `<div class="sheet-kv-row" style="min-height:48px">` +
+          `<span class="sheet-kv-k" style="color:var(--label);font-size:15.5px;font-weight:500">外观主题</span>` +
+          `<div class="ios-seg theme-seg" id="themeModeSeg">` +
+            `<button type="button" class="ios-seg-btn ${state.themeMode === 'light' ? 'active' : ''}" data-theme-val="light">浅色</button>` +
+            `<button type="button" class="ios-seg-btn ${state.themeMode === 'dark' ? 'active' : ''}" data-theme-val="dark">深色</button>` +
+          `</div>` +
+        `</div>` +
+      `</div>` +
+      `<div class="sheet-group">` +
         `<div class="ios-row ios-row-tap" id="setCheckUpdate"><span style="color:var(--tint);font-size:15.5px;font-weight:500">检查更新</span>${ICONS.chevRight}</div>` +
         (meta.usingOta ? `<div class="ios-row ios-row-tap" id="setResetOta"><span style="color:var(--label);font-size:15.5px;font-weight:500">恢复安装包内置界面</span>${ICONS.chevRight}</div>` : '') +
         `<div class="ios-row ios-row-tap" id="setReloginJwc"><span style="color:var(--tint);font-size:15.5px;font-weight:500">重新登录教务（刷验证码）</span>${ICONS.chevRight}</div>` +
@@ -5159,6 +5187,18 @@ button, input, select {
       `</div>`;
 
     openModal('账号与设置', html);
+
+    Array.from(document.querySelectorAll('#themeModeSeg .ios-seg-btn')).forEach(btn => {
+      btn.onclick = () => {
+        const val = btn.dataset.themeVal === 'dark' ? 'dark' : 'light';
+        if (val === state.themeMode) return;
+        Bridge.haptic();
+        applyThemeMode(val, true);
+        Array.from(document.querySelectorAll('#themeModeSeg .ios-seg-btn')).forEach(b => {
+          b.classList.toggle('active', b.dataset.themeVal === val);
+        });
+      };
+    });
 
     $('setCheckUpdate').onclick = () => {
       closeModal();
@@ -5197,6 +5237,7 @@ button, input, select {
       Bridge.removePref('cred_pwd');
       Bridge.removePref('cred_hx_pwd');
       localStorage.clear();
+      Bridge.savePref('theme_mode', state.themeMode);
       state.scheduleData = null;
       state.showBuiltinExtra = true;
       state.customCourses = [];
@@ -5650,10 +5691,26 @@ button, input, select {
     renderCard();
   }
 
+  function applyThemeMode(mode, persist = true) {
+    const m = mode === 'dark' ? 'dark' : 'light';
+    state.themeMode = m;
+    document.documentElement.dataset.theme = m;
+    if (persist) {
+      Bridge.setThemeMode(m);
+    } else {
+      try {
+        if (hasNative && Native.setThemeMode) Native.setThemeMode(m);
+      } catch (e) {}
+    }
+  }
+
   /* ========================================================
      10. 启动入口与滚动毛玻璃监听
      ======================================================== */
   function bootstrap() {
+    const savedTheme = Bridge.loadPref('theme_mode') === 'dark' ? 'dark' : 'light';
+    applyThemeMode(savedTheme, false);
+
     const sbH = Bridge.getStatusBarHeight();
     document.documentElement.style.setProperty('--sb-h', sbH + 'px');
 
