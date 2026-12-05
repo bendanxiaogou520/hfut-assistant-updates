@@ -6152,7 +6152,6 @@ button, input, select {
       `<div class="sheet-group">` +
         `<div class="ios-row ios-row-tap" id="setCheckUpdate"><span style="color:var(--tint);font-size:15.5px;font-weight:500">检查更新</span>${updBadgeHtml}${ICONS.chevRight}</div>` +
         `<div class="ios-row ios-row-tap" id="setPersonInfo"><span style="color:var(--tint);font-size:15.5px;font-weight:500">个人档案与密码本</span>${ICONS.chevRight}</div>` +
-        (meta.usingOta ? `<div class="ios-row ios-row-tap" id="setResetOta"><span style="color:var(--label);font-size:15.5px;font-weight:500">恢复安装包内置界面</span>${ICONS.chevRight}</div>` : '') +
         `<div class="ios-row ios-row-tap" id="setReloginJwc"><span style="color:var(--tint);font-size:15.5px;font-weight:500">重新登录教务（刷验证码）</span>${ICONS.chevRight}</div>` +
         `<div class="ios-row ios-row-tap" id="setSwitchCard"><span style="color:var(--tint);font-size:15.5px;font-weight:500">切换校园卡账号</span>${ICONS.chevRight}</div>` +
       `</div>` +
@@ -6188,13 +6187,6 @@ button, input, select {
     $('setPersonInfo').onclick = () => {
       openPersonInfoModal();
     };
-    const resetOtaBtn = $('setResetOta');
-    if (resetOtaBtn) {
-      resetOtaBtn.onclick = () => {
-        closeModal();
-        Bridge.clearOtaCache();
-      };
-    }
 
     $('setReloginJwc').onclick = () => {
       closeModal();
