@@ -186,6 +186,7 @@ button, input, select {
 }
 
 .nav-tint-btn {
+  position: relative;
   width: 32px;
   height: 32px;
   border: none;
@@ -195,6 +196,22 @@ button, input, select {
   place-items: center;
   cursor: pointer;
   transition: opacity 0.12s ease;
+}
+
+.nav-badge-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--red);
+  border: 1.5px solid var(--surface);
+  pointer-events: none;
+}
+
+.nav-badge-dot.hidden {
+  display: none;
 }
 
 .nav-tint-btn:active {
@@ -278,7 +295,7 @@ button, input, select {
     inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
     inset 0 -1px 1.5px rgba(15, 23, 42, 0.05);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   align-items: stretch;
   overflow: hidden;
 }
@@ -288,7 +305,7 @@ button, input, select {
   top: 5px;
   bottom: 5px;
   left: 5px;
-  width: calc((100% - 10px) / 4);
+  width: calc((100% - 10px) / 5);
   border-radius: 9999px;
   z-index: 0;
   pointer-events: none;
@@ -494,7 +511,32 @@ button, input, select {
 .ios-pill.tint { background: var(--tint-soft); color: var(--tint); }
 .ios-pill.ok { background: var(--green-soft); color: var(--green); }
 .ios-pill.warn { background: var(--orange-soft); color: var(--orange); }
-.ios-pill.err { background: var(--red-soft); color: var(--red); }
+.ios-pill.err,
+.ios-pill.danger { background: var(--red-soft); color: var(--red); }
+
+.upd-dot-inline {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--red);
+  display: inline-block;
+  margin-right: 5px;
+  flex-shrink: 0;
+}
+
+.seg-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--orange);
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.seg-dot.danger {
+  background: var(--red);
+}
 
 .empty-state {
   background: var(--surface);
@@ -2078,6 +2120,292 @@ button, input, select {
   color: var(--label-2);
   margin-top: 8px;
 }
+
+/* ========================================================
+   v1.8.0 新增：干饭洞察、电费预测提醒、空教室查询
+   ======================================================== */
+.insight-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+}
+
+.insight-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.insight-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--label);
+}
+
+.insight-sub {
+  font-size: 12px;
+  color: var(--label-2);
+}
+
+.insight-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.insight-bar-seg {
+  height: 100%;
+  border-radius: 999px;
+  min-width: 4px;
+}
+
+.insight-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+}
+
+.insight-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--label-2);
+}
+
+.insight-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.insight-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.insight-kpi {
+  background: var(--fill-2);
+  border-radius: 11px;
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.insight-kpi-lbl {
+  font-size: 11px;
+  color: var(--label-2);
+}
+
+.insight-kpi-val {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--label);
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.insight-kpi-sub {
+  font-size: 11px;
+  color: var(--label-2);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.insight-ranks {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 2px;
+}
+
+.insight-rank-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.insight-rank-name {
+  color: var(--label);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.insight-rank-meta {
+  color: var(--label-2);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.insight-rank-track {
+  margin-top: 4px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+}
+
+.insight-rank-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--orange);
+}
+
+.elec-forecast {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--label-2);
+  line-height: 1.4;
+}
+
+.elec-alert {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.elec-alert .svg-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.elec-alert.warn {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.elec-alert.danger {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.room-chip-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.room-chip-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.room-chip {
+  border: none;
+  background: var(--surface);
+  color: var(--label);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.room-chip.compact {
+  padding: 5px 11px;
+  font-size: 12.5px;
+  background: var(--fill);
+}
+
+.room-chip.active {
+  background: var(--tint);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.room-chip:active {
+  opacity: 0.72;
+}
+
+.room-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 10px;
+  font-size: 13px;
+  color: var(--label-2);
+}
+
+.room-floor-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label-2);
+  padding: 6px 4px 8px;
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.room-card {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 12px 13px;
+  min-width: 0;
+}
+
+.room-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.room-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--label);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.room-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.room-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--label-2);
+}
 </style>
 <script>
 (function(){
@@ -2099,6 +2427,7 @@ button, input, select {
     </button>
     <button class="nav-tint-btn" id="btnSettings" title="账号" aria-label="账号与设置">
       <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="9.5" r="3"/><path d="M6.8 18.8a6 6 0 0 1 10.4 0"/></svg>
+      <span class="nav-badge-dot hidden" id="settingsRedDot"></span>
     </button>
   </div>
 </nav>
@@ -2110,6 +2439,7 @@ button, input, select {
   </div>
   <div id="otaBannerSlot"></div>
   <section class="tab-pane active" id="pane-schedule"></section>
+  <section class="tab-pane" id="pane-rooms"></section>
   <section class="tab-pane" id="pane-grades"></section>
   <section class="tab-pane" id="pane-exams"></section>
   <section class="tab-pane" id="pane-card"></section>
@@ -2139,6 +2469,7 @@ button, input, select {
      ======================================================== */
   const JWC = 'http://jxglstu.hfut.edu.cn/eams5-student';
   const HX = 'http://121.251.19.62';
+  const ONE = 'https://one.hfut.edu.cn';
   const HX_BASIC = 'Basic bW9iaWxlX3NlcnZpY2VfcGxhdGZvcm06bW9iaWxlX3NlcnZpY2VfcGxhdGZvcm1fc2VjcmV0';
   const DEFAULT_SID = '';
 
@@ -2173,7 +2504,9 @@ button, input, select {
     bolt:     '<svg class="svg-ico" viewBox="0 0 24 24"><polygon points="13 2 4 14 11.5 14 10.5 22 20 10 12.5 10 13 2"/></svg>',
     chart:    '<svg class="svg-ico" viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5.5" y="12" width="3" height="6" rx="1"/><rect x="10.5" y="7" width="3" height="11" rx="1"/><rect x="15.5" y="4" width="3" height="14" rx="1"/></svg>',
     plus:     '<svg class="svg-ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-    trash:    '<svg class="svg-ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>'
+    trash:    '<svg class="svg-ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>',
+    room:     '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V20"/><path d="M10 20v-4.5h4V20"/><line x1="9.5" y1="8.5" x2="10.5" y2="8.5"/><line x1="13.5" y1="8.5" x2="14.5" y2="8.5"/><line x1="9.5" y1="12" x2="10.5" y2="12"/><line x1="13.5" y1="12" x2="14.5" y2="12"/></svg>',
+    alert:    '<svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
   };
 
   /* 车辆 25-1 班 2026 秋季额外实验 & 工训课表（48 节，与 课表.md 逐项对齐） */
@@ -2235,6 +2568,7 @@ button, input, select {
   /* 可扩展 Tab 注册表 */
   const TABS = [
     { id: 'schedule', label: '课表',   title: '课程表',   icon: ICONS.calendar },
+    { id: 'rooms',    label: '空教室', title: '空教室',   icon: ICONS.room },
     { id: 'grades',   label: '成绩',   title: '考试成绩', icon: ICONS.grades },
     { id: 'exams',    label: '考试',   title: '考试安排', icon: ICONS.exams },
     { id: 'card',     label: '校园卡', title: '校园卡',   icon: ICONS.card }
@@ -2289,6 +2623,7 @@ button, input, select {
     casInit: () => callNativeAsync('casInit', [], 25000),
     casInitRenew: () => callNativeAsync('casInitRenew', [], 25000),
     casSilentRenew: () => callNativeAsync('casSilentRenew', [], 25000),
+    oneSilentLogin: () => callNativeAsync('oneSilentLogin', [], 25000),
     casCaptcha: () => callNativeAsync('casCaptcha', [], 20000),
     casLogin: (sid, pwd, cap, exec) => callNativeAsync('casLogin', [sid, pwd, cap, exec || 'e1s1'], 35000),
     hasCookie: () => hasNative && Native.hasCookie ? !!Native.hasCookie() : false,
@@ -2349,7 +2684,7 @@ button, input, select {
           return JSON.parse(Native.getUpdateMeta());
         }
       } catch (e) {}
-      return { apkCode: 12, apkVersion: '1.7.2', webCode: 3, webVersion: '1.7.2.3', usingOta: false };
+      return { apkCode: 13, apkVersion: '1.8.0', webCode: 5, webVersion: '1.8.0.5', usingOta: false };
     },
     checkUpdate: () => callNativeAsync('checkUpdate', [], 25000),
     applyWebUpdate: (urls, sha256, webCode, webVersion) =>
@@ -2405,7 +2740,7 @@ button, input, select {
       Bridge.savePref('cred_hx_pwd', pwd);
     },
     clearAllCaches() {
-      ['student_id', 'biz_type_id', 'grades', 'program', 'exams', 'card', 'electric_room', 'electric_data', 'last_sem', 'custom_courses', 'hidden_courses', 'show_builtin_extra'].forEach(k => Bridge.removePref(k));
+      ['student_id', 'biz_type_id', 'grades', 'program', 'exams', 'card', 'electric_room', 'electric_data', 'last_sem', 'custom_courses', 'hidden_courses', 'show_builtin_extra', 'one_token', 'room_campus', 'room_building'].forEach(k => Bridge.removePref(k));
       calcSemesterList().forEach(s => Bridge.removePref('sched_' + s.id));
     }
   };
@@ -2468,6 +2803,15 @@ button, input, select {
     electricLoading: false,
     electricError: '',
     electricBuildings: null,
+    roomCampus: '02',
+    roomBuildings: {},
+    roomBuildingCode: '',
+    roomList: null,
+    roomLoading: false,
+    roomError: '',
+    roomNeedCas: false,
+    roomFloorFilter: 'ALL',
+    roomSearch: '',
     isRefreshing: false,
     modalOpen: false,
     casExecution: 'e1s1',
@@ -2477,6 +2821,9 @@ button, input, select {
     otaReadyVersion: '',
     otaReadyNotes: '',
     otaBannerDismissed: false,
+    pendingApkManifest: null,
+    apkBannerDismissed: false,
+    lastAutoCheckTs: 0,
     apkDownloading: false,
     checkingUpdate: false,
     manualCheckPending: false
@@ -3042,6 +3389,16 @@ button, input, select {
     const elapsedDays = ym === curYM ? Math.min(daysInMonth, now.getDate()) : daysInMonth;
     const avg = elapsedDays > 0 ? total / elapsedDays : 0;
 
+    let txRecords = [];
+    try {
+      const rTx = await hxGet('/berserker-search/search/personal/turnover?synAccessSource=h5&current=1&size=100');
+      let jTx = null;
+      try { jTx = JSON.parse(rTx.body); } catch (e) {}
+      if (jTx && jTx.data && Array.isArray(jTx.data.records)) {
+        txRecords = jTx.data.records;
+      }
+    } catch (e) {}
+
     return {
       ym,
       daysInMonth,
@@ -3050,6 +3407,7 @@ button, input, select {
       avg,
       maxDay,
       maxAmount,
+      txRecords,
       updatedAt: Date.now()
     };
   }
@@ -3116,6 +3474,69 @@ button, input, select {
     return roomObj;
   }
 
+  function parseElectricValue(entries) {
+    if (!Array.isArray(entries) || entries.length === 0) return { val: null, unit: '度', item: null };
+    const mainItem = entries.find(x => /剩余电量|剩余电费|可用电量|电费余额|剩余金额|电量|余额|金额/.test(x.k))
+      || entries.find(x => /\d/.test(x.v))
+      || entries[0];
+    if (!mainItem) return { val: null, unit: '度', item: null };
+    const m = String(mainItem.v || '').match(/(-?\d+(?:\.\d+)?)/);
+    const val = m ? Number(m[1]) : null;
+    const kvText = (mainItem.k || '') + ' ' + (mainItem.v || '');
+    const unit = /度|kwh/i.test(kvText) ? '度' : (/元|￥|¥/.test(kvText) ? '元' : '度');
+    return { val: (val != null && !isNaN(val)) ? val : null, unit, item: mainItem };
+  }
+
+  function getElecHistKey(roomObj) {
+    if (!roomObj || !roomObj.buildingVal || !roomObj.roomVal) return '';
+    return `elec_hist_${roomObj.buildingVal}_${roomObj.roomVal}`;
+  }
+
+  function recordElectricHistory(roomObj, val, unit) {
+    if (val == null || isNaN(val)) return;
+    const hk = getElecHistKey(roomObj);
+    if (!hk) return;
+    let hist = Store.getJson(hk);
+    if (!Array.isArray(hist)) hist = [];
+    const now = Date.now();
+    const last = hist.length > 0 ? hist[hist.length - 1] : null;
+    if (!last || (now - last.ts >= 7200000) || Math.abs(val - last.val) >= 0.1) {
+      hist.push({ ts: now, val: Number(val.toFixed(2)), unit: unit || '度' });
+      if (hist.length > 30) hist = hist.slice(hist.length - 30);
+      Store.setJson(hk, hist);
+    }
+  }
+
+  function calcElectricForecast(roomObj, currentVal, unit) {
+    if (currentVal == null || isNaN(currentVal) || currentVal <= 0) return null;
+    const hk = getElecHistKey(roomObj);
+    if (!hk) return null;
+    const hist = Store.getJson(hk);
+    if (!Array.isArray(hist) || hist.length < 2) return null;
+    const cutoff = Date.now() - 14 * 86400000;
+    const recent = hist.filter(p => p && typeof p.ts === 'number' && typeof p.val === 'number' && p.ts >= cutoff);
+    if (recent.length < 2) return null;
+    let totalDrop = 0;
+    let totalHours = 0;
+    for (let i = 1; i < recent.length; i++) {
+      const prev = recent[i - 1];
+      const next = recent[i];
+      const dh = (next.ts - prev.ts) / 3600000;
+      if (dh < 2) continue;
+      if (next.val > prev.val + 0.5) continue;
+      if (prev.val > next.val) {
+        totalDrop += (prev.val - next.val);
+        totalHours += dh;
+      }
+    }
+    const totalDays = totalHours / 24;
+    if (totalDrop < 0.2 || totalDays < 0.2) return null;
+    const daily = totalDrop / totalDays;
+    if (daily <= 0.01) return null;
+    const daysLeft = currentVal / daily;
+    return { daily, daysLeft, unit: unit || '度' };
+  }
+
   async function fetchDormElectric(roomObj) {
     const target = roomObj || state.electricRoom;
     if (!target || !target.buildingVal || !target.roomVal) {
@@ -3133,6 +3554,10 @@ button, input, select {
       k: String(k).trim(),
       v: String(v == null ? '' : v).trim()
     }));
+    const parsedVal = parseElectricValue(entries);
+    if (parsedVal.val != null) {
+      recordElectricHistory(target, parsedVal.val, parsedVal.unit);
+    }
     const payload = {
       room: target,
       entries,
@@ -3143,6 +3568,68 @@ button, input, select {
     Store.setJson('electric_room', target);
     Store.setJson('electric_data', payload);
     return payload;
+  }
+
+  /* ========================================================
+     5.5 信息门户 One 只读接口（空教室查询）
+     ======================================================== */
+  async function ensureOneToken(forceRenew) {
+    let tok = !forceRenew ? Bridge.loadPref('one_token') : '';
+    if (tok) return tok;
+    const res = await Bridge.oneSilentLogin();
+    let j = null;
+    try { j = JSON.parse(res.body || '{}'); } catch (e) {}
+    if (!j || !j.ok || !j.token) {
+      addLog('oneLogin', res.code, (j && (j.err || j.log)) || 'fail');
+      const err = new Error((j && j.err) || '信息门户授权失败，请重新登录教务');
+      err.needCas = !!(j && j.needCas);
+      throw err;
+    }
+    Bridge.savePref('one_token', j.token);
+    addLog('oneLogin', 200, 'ok ' + (j.log || ''));
+    return j.token;
+  }
+
+  async function oneGetJson(path) {
+    let tok = await ensureOneToken(false);
+    let res = await Bridge.fetchWithHeader(ONE + path, { Authorization: tok });
+    let j = null;
+    try { j = JSON.parse(res.body || '{}'); } catch (e) {}
+    const isOk = res.code === 200 && j && (j.code === 200 || j.code === 0 || String(j.msg || '').includes('success') || j.data != null);
+    if (!isOk) {
+      if (res.code === 401 || res.code === 403 || !j || j.code === 401) {
+        Bridge.removePref('one_token');
+        tok = await ensureOneToken(true);
+        res = await Bridge.fetchWithHeader(ONE + path, { Authorization: tok });
+        try { j = JSON.parse(res.body || '{}'); } catch (e) {}
+      }
+    }
+    if (res.code < 0 || (res.body && res.body.startsWith('__ERROR__'))) {
+      throw new Error('网络请求失败，请检查校园网连接');
+    }
+    if (!j || (j.code && Number(j.code) !== 200 && Number(j.code) !== 0 && !String(j.msg || '').includes('success'))) {
+      throw new Error((j && (j.msg || j.message)) || `信息门户返回异常 (HTTP ${res.code})`);
+    }
+    return j;
+  }
+
+  async function fetchOneBuildings(campusCode) {
+    const code = campusCode || '02';
+    const j = await oneGetJson(`/api/operation/emptyClass/build?campus_code=${encodeURIComponent(code)}`);
+    const list = Array.isArray(j.data) ? j.data : [];
+    return list
+      .map(b => ({
+        id: b.id,
+        code: String(b.code || '').trim(),
+        nameZh: String(b.nameZh || b.name || b.code || '').trim()
+      }))
+      .filter(b => b.code !== '');
+  }
+
+  async function fetchOneEmptyRooms(buildingCode) {
+    const j = await oneGetJson(`/api/operation/emptyClass/room?building_code=${encodeURIComponent(buildingCode)}&current=1&size=1000`);
+    const recs = (j.data && Array.isArray(j.data.records)) ? j.data.records : (Array.isArray(j.data) ? j.data : []);
+    return recs.filter(r => r && (r.enabled == null || Number(r.enabled) !== 0));
   }
 
   /* ========================================================
@@ -3364,6 +3851,8 @@ button, input, select {
     let sub = '';
     if (state.activeTab === 'schedule') {
       sub = state.scheduleData ? formatTimeAgo(state.scheduleData.updatedAt) : '尚未同步';
+    } else if (state.activeTab === 'rooms') {
+      sub = state.roomList ? formatTimeAgo(state.roomList.updatedAt) : '信息门户实时空闲';
     } else if (state.activeTab === 'grades') {
       sub = state.gradesData ? formatTimeAgo(state.gradesData.updatedAt) : '尚未同步';
     } else if (state.activeTab === 'exams') {
@@ -3944,6 +4433,201 @@ button, input, select {
     });
   }
 
+  function renderRooms() {
+    const pane = $('pane-rooms');
+    if (!pane) return;
+
+    const campuses = [
+      { code: '02', label: '翡翠湖' },
+      { code: '01', label: '屯溪路' },
+      { code: '03', label: '宣城' }
+    ];
+    const campusSeg =
+      `<div class="ios-seg seg-3 seg-tight">` +
+        campuses.map(c =>
+          `<button class="ios-seg-btn ${state.roomCampus === c.code ? 'active' : ''}" data-rcampus="${c.code}">${c.label}</button>`
+        ).join('') +
+      `</div>`;
+
+    const buildings = state.roomBuildings[state.roomCampus] || [];
+    const buildingBar = buildings.length > 0
+      ? `<div class="room-chip-scroll">` +
+          buildings.map(b =>
+            `<button class="room-chip ${b.code === state.roomBuildingCode ? 'active' : ''}" data-rbld="${esc(b.code)}">${esc(b.nameZh)}</button>`
+          ).join('') +
+        `</div>`
+      : '';
+
+    let bodyHtml = '';
+    if (state.roomLoading && (!state.roomList || state.roomList.buildingCode !== state.roomBuildingCode)) {
+      bodyHtml =
+        `<div class="empty-state">` +
+          ICONS.room +
+          `<div class="empty-title">正在查询空教室</div>` +
+          `<div class="empty-desc">正在通过信息门户拉取当前教学楼空闲教室…</div>` +
+        `</div>`;
+    } else if (state.roomError) {
+      bodyHtml =
+        `<div class="empty-state">` +
+          ICONS.room +
+          `<div class="empty-title">${state.roomNeedCas ? '需要验证教务登录' : '空教室查询失败'}</div>` +
+          `<div class="empty-desc">${esc(state.roomError)}</div>` +
+          `<button class="ios-btn ios-btn-sm" id="btnRoomRetry">${state.roomNeedCas ? '重新登录教务' : '重新查询'}</button>` +
+        `</div>`;
+    } else if (!state.roomList) {
+      bodyHtml =
+        `<div class="empty-state">` +
+          ICONS.room +
+          `<div class="empty-title">实时空教室查询</div>` +
+          `<div class="empty-desc">复用教务统一认证会话，一键查看当前各教学楼空闲教室与座位数。</div>` +
+          `<button class="ios-btn ios-btn-sm" id="btnRoomLoadInit">查询空教室</button>` +
+        `</div>`;
+    } else {
+      const allRecs = state.roomList.records || [];
+      const floorSet = Array.from(new Set(allRecs.map(r => Number(r.floor)).filter(n => !isNaN(n) && n > 0))).sort((a, b) => a - b);
+      const q = (state.roomSearch || '').trim().toLowerCase();
+      const filtered = allRecs.filter(r => {
+        if (state.roomFloorFilter !== 'ALL' && String(r.floor) !== String(state.roomFloorFilter)) return false;
+        if (q && !String(r.nameZh || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const searchHtml =
+        `<div class="ios-search-wrap" style="margin-bottom:10px">` +
+          `<div class="ios-search-box">` +
+            ICONS.search +
+            `<input class="ios-search-input" id="roomSearchInput" type="search" value="${esc(state.roomSearch)}" placeholder="搜索教室号，如 102、305…">` +
+            `<button type="button" class="ios-search-clear ${state.roomSearch ? '' : 'hidden'}" id="roomSearchClear" aria-label="清空">${ICONS.clear}</button>` +
+          `</div>` +
+        `</div>`;
+
+      const floorChips = floorSet.length > 1
+        ? `<div class="room-chip-scroll" style="padding-bottom:8px">` +
+            `<button class="room-chip compact ${state.roomFloorFilter === 'ALL' ? 'active' : ''}" data-rfloor="ALL">全部楼层 (${allRecs.length})</button>` +
+            floorSet.map(f =>
+              `<button class="room-chip compact ${String(state.roomFloorFilter) === String(f) ? 'active' : ''}" data-rfloor="${f}">${f} 楼</button>`
+            ).join('') +
+          `</div>`
+        : '';
+
+      const bldObj = buildings.find(b => b.code === state.roomBuildingCode);
+      const bldLabel = bldObj ? bldObj.nameZh : (state.roomBuildingCode || '当前教学楼');
+      const summaryHtml =
+        `<div class="room-summary">` +
+          `<span>${esc(bldLabel)} · 当前空闲 <b style="color:var(--label)">${filtered.length}</b> 间</span>` +
+          `<span class="tnum">${esc(formatTimeAgo(state.roomList.updatedAt))}</span>` +
+        `</div>`;
+
+      if (filtered.length === 0) {
+        bodyHtml = searchHtml + floorChips + summaryHtml +
+          `<div class="empty-state" style="padding:32px 16px"><div class="empty-title">暂无符合条件的空教室</div><div class="empty-desc">可以切换楼层、清空关键词或换一栋教学楼试试。</div></div>`;
+      } else {
+        const grouped = new Map();
+        filtered.forEach(r => {
+          const fk = (r.floor != null && Number(r.floor) > 0) ? `${Number(r.floor)} 楼` : '其他楼层';
+          if (!grouped.has(fk)) grouped.set(fk, []);
+          grouped.get(fk).push(r);
+        });
+        const sortedGroups = Array.from(grouped.entries()).sort((a, b) => {
+          const na = parseInt(a[0], 10) || 999;
+          const nb = parseInt(b[0], 10) || 999;
+          return na - nb;
+        });
+
+        const groupsHtml = sortedGroups.map(([floorTitle, items]) => {
+          const sortedItems = items.slice().sort((a, b) => String(a.nameZh || '').localeCompare(String(b.nameZh || ''), 'zh-CN', { numeric: true }));
+          return `<div class="room-floor-title">${esc(floorTitle)} · ${sortedItems.length} 间</div>` +
+            `<div class="room-grid">` +
+              sortedItems.map(r => {
+                const seats = Number(r.seatsForLesson) > 0 ? `${r.seatsForLesson} 座` : '空闲可用';
+                return `<div class="room-card">` +
+                  `<div class="room-card-top"><div class="room-name">${esc(r.nameZh || '教室')}</div><span class="room-dot"></span></div>` +
+                  `<div class="room-meta tnum">${esc(seats)}</div>` +
+                `</div>`;
+              }).join('') +
+            `</div>`;
+        }).join('');
+
+        bodyHtml = searchHtml + floorChips + summaryHtml + groupsHtml;
+      }
+    }
+
+    pane.innerHTML = campusSeg + buildingBar + bodyHtml;
+
+    Array.from(pane.querySelectorAll('[data-rcampus]')).forEach(btn => {
+      btn.onclick = () => {
+        const next = btn.dataset.rcampus;
+        if (state.roomCampus === next) return;
+        state.roomCampus = next;
+        state.roomBuildingCode = '';
+        state.roomList = null;
+        state.roomFloorFilter = 'ALL';
+        state.roomSearch = '';
+        state.roomError = '';
+        Bridge.savePref('room_campus', next);
+        loadEmptyRoomBuildings(next, false);
+      };
+    });
+
+    Array.from(pane.querySelectorAll('[data-rbld]')).forEach(btn => {
+      btn.onclick = () => {
+        const nextCode = btn.dataset.rbld;
+        if (state.roomBuildingCode === nextCode && state.roomList) return;
+        state.roomBuildingCode = nextCode;
+        state.roomFloorFilter = 'ALL';
+        state.roomSearch = '';
+        Bridge.savePref('room_building', nextCode);
+        loadEmptyRooms(nextCode, false);
+      };
+    });
+
+    Array.from(pane.querySelectorAll('[data-rfloor]')).forEach(btn => {
+      btn.onclick = () => {
+        state.roomFloorFilter = btn.dataset.rfloor;
+        renderRooms();
+      };
+    });
+
+    const rSearchInp = $('roomSearchInput');
+    const rSearchClr = $('roomSearchClear');
+    if (rSearchInp) {
+      rSearchInp.addEventListener('input', () => {
+        state.roomSearch = rSearchInp.value;
+        if (rSearchClr) rSearchClr.classList.toggle('hidden', !rSearchInp.value);
+        const scrollTop = $('mainScroll') ? $('mainScroll').scrollTop : 0;
+        const pos = rSearchInp.selectionStart;
+        renderRooms();
+        const ni = $('roomSearchInput');
+        if (ni) {
+          ni.focus();
+          try { if (pos != null) ni.setSelectionRange(pos, pos); } catch (e) {}
+        }
+        if ($('mainScroll')) $('mainScroll').scrollTop = scrollTop;
+      });
+    }
+    if (rSearchClr) {
+      rSearchClr.onclick = () => {
+        state.roomSearch = '';
+        renderRooms();
+      };
+    }
+
+    const retryBtn = $('btnRoomRetry');
+    if (retryBtn) {
+      retryBtn.onclick = () => {
+        if (state.roomNeedCas) {
+          openLoginModal('教务统一认证会话已过期，重新验证后即可查询空教室。');
+        } else {
+          loadEmptyRoomBuildings(state.roomCampus, true);
+        }
+      };
+    }
+    const initBtn = $('btnRoomLoadInit');
+    if (initBtn) {
+      initBtn.onclick = () => loadEmptyRoomBuildings(state.roomCampus, true);
+    }
+  }
+
   function pickTxIcon(title, isIn) {
     if (isIn) return ICONS.txIn;
     if (/餐|食|饭|面|饮|茶|咖啡|早|午|晚|面包|烤|炸|粥/.test(title)) return ICONS.txFood;
@@ -4026,6 +4710,108 @@ button, input, select {
       `</div>`;
   }
 
+  function buildDiningInsightsHtml(ym, txRecords) {
+    const allRecs = Array.isArray(txRecords) ? txRecords : [];
+    const expensesAll = allRecs.map(parseTxItem).filter(tx => !tx.isIn && tx.yuanAbs > 0);
+    if (expensesAll.length === 0) return '';
+
+    let monthScoped = expensesAll.filter(tx => String(tx.timeStr || '').startsWith(ym));
+    let scopeLabel = `${Number(String(ym).split('-')[1]) || ''}月流水`;
+    if (monthScoped.length === 0) {
+      if (ym !== getCurrentYM()) return '';
+      monthScoped = expensesAll;
+      scopeLabel = '近期流水';
+    }
+
+    let foodSum = 0, foodCount = 0;
+    let shopSum = 0, waterSum = 0, otherSum = 0;
+    const mealBuckets = { '早餐': 0, '午餐': 0, '晚餐': 0, '夜宵': 0 };
+    const venueMap = new Map();
+
+    monthScoped.forEach(tx => {
+      const t = tx.title || '校园消费';
+      if (/餐|食|饭|面|饮|茶|咖啡|早|午|晚|面包|烤|炸|粥|粉|饺|卤|锅|饼|奶茶|烧烤|食堂|风味|餐厅|美食/.test(t)) {
+        foodSum += tx.yuanAbs;
+        foodCount += 1;
+        const hm = String(tx.timeStr || '').match(/(\d{1,2}):(\d{2})/);
+        if (hm) {
+          const mins = Number(hm[1]) * 60 + Number(hm[2]);
+          if (mins < 630) mealBuckets['早餐'] += 1;
+          else if (mins < 900) mealBuckets['午餐'] += 1;
+          else if (mins < 1290) mealBuckets['晚餐'] += 1;
+          else mealBuckets['夜宵'] += 1;
+        }
+      } else if (/超市|商店|百货|购物|打印|文具|书|便利|水果/.test(t)) {
+        shopSum += tx.yuanAbs;
+      } else if (/水|电|浴|洗|暖|空调|开水|淋浴|吹风/.test(t)) {
+        waterSum += tx.yuanAbs;
+      } else {
+        otherSum += tx.yuanAbs;
+      }
+
+      const prev = venueMap.get(t) || { name: t, count: 0, sum: 0 };
+      prev.count += 1;
+      prev.sum += tx.yuanAbs;
+      venueMap.set(t, prev);
+    });
+
+    const totalSum = foodSum + shopSum + waterSum + otherSum;
+    if (totalSum <= 0) return '';
+
+    const cats = [
+      { key: '餐饮', sum: foodSum, color: 'var(--orange)' },
+      { key: '超市日用', sum: shopSum, color: 'var(--tint)' },
+      { key: '水电洗浴', sum: waterSum, color: 'var(--green)' },
+      { key: '其他', sum: otherSum, color: 'var(--label-3)' }
+    ].filter(c => c.sum > 0);
+
+    const barSegs = cats.map(c =>
+      `<div class="insight-bar-seg" style="width:${Math.max(4, Math.round((c.sum / totalSum) * 100))}%;background:${c.color}"></div>`
+    ).join('');
+    const legendHtml = cats.map(c => {
+      const pct = Math.round((c.sum / totalSum) * 100);
+      return `<span class="insight-legend-item"><span class="insight-dot" style="background:${c.color}"></span>${c.key} ${pct}%</span>`;
+    }).join('');
+
+    const venues = Array.from(venueMap.values()).sort((a, b) => (b.count - a.count) || (b.sum - a.sum));
+    const top1 = venues[0];
+    const top3 = venues.slice(0, 3);
+    const maxVenueSum = top3.reduce((mx, v) => Math.max(mx, v.sum), 0) || 1;
+
+    const avgMealText = foodCount > 0 ? `¥${(foodSum / foodCount).toFixed(1)}` : '--';
+    const avgMealSub = foodCount > 0 ? `共 ${foodCount} 笔干饭` : '暂无餐饮记录';
+
+    const topMeal = Object.entries(mealBuckets).sort((a, b) => b[1] - a[1])[0];
+    const mealPeriodVal = (topMeal && topMeal[1] > 0) ? topMeal[0] : `${Math.round((foodSum / totalSum) * 100)}%`;
+    const mealPeriodSub = (topMeal && topMeal[1] > 0) ? `${topMeal[1]} 笔 · 主力时段` : '餐饮消费占比';
+
+    const ranksHtml = top3.map(v => {
+      const w = Math.max(10, Math.round((v.sum / maxVenueSum) * 100));
+      return `<div class="insight-rank-row">` +
+        `<div class="insight-rank-top">` +
+          `<span class="insight-rank-name">${esc(v.name)}</span>` +
+          `<span class="insight-rank-meta tnum">${v.count} 次 · ¥${v.sum.toFixed(1)}</span>` +
+        `</div>` +
+        `<div class="insight-rank-track"><div class="insight-rank-fill" style="width:${w}%"></div></div>` +
+      `</div>`;
+    }).join('');
+
+    return `<div class="insight-card">` +
+      `<div class="insight-head">` +
+        `<span class="insight-title">干饭与消费洞察</span>` +
+        `<span class="insight-sub tnum">${esc(scopeLabel)} · ${monthScoped.length} 笔样本</span>` +
+      `</div>` +
+      `<div class="insight-bar-track">${barSegs}</div>` +
+      `<div class="insight-legend">${legendHtml}</div>` +
+      `<div class="insight-kpi-grid">` +
+        `<div class="insight-kpi"><div class="insight-kpi-lbl">干饭均价</div><div class="insight-kpi-val tnum">${avgMealText}</div><div class="insight-kpi-sub tnum">${esc(avgMealSub)}</div></div>` +
+        `<div class="insight-kpi"><div class="insight-kpi-lbl">最常光顾</div><div class="insight-kpi-val">${esc(top1 ? top1.name : '--')}</div><div class="insight-kpi-sub tnum">${top1 ? (top1.count + ' 次 · ¥' + top1.sum.toFixed(0)) : '--'}</div></div>` +
+        `<div class="insight-kpi"><div class="insight-kpi-lbl">干饭时段</div><div class="insight-kpi-val">${esc(mealPeriodVal)}</div><div class="insight-kpi-sub tnum">${esc(mealPeriodSub)}</div></div>` +
+      `</div>` +
+      `<div class="insight-ranks">${ranksHtml}</div>` +
+    `</div>`;
+  }
+
   function buildCardStatsHtml() {
     const ym = state.statsMonth;
     const curYM = getCurrentYM();
@@ -4089,6 +4875,8 @@ button, input, select {
         `<div class="chart-axis tnum"><span>1日</span><span>10日</span><span>20日</span><span>${st.daysInMonth}日</span></div>` +
       `</div>`;
 
+    const insightsHtml = buildDiningInsightsHtml(ym, st.txRecords || (state.cardData && state.cardData.records) || []);
+
     const nonZeroDays = days.filter(x => x.amount > 0).slice().reverse();
     const listHtml = nonZeroDays.length === 0
       ? `<div class="empty-state"><div class="empty-title">该月暂无消费支出记录</div></div>`
@@ -4102,7 +4890,7 @@ button, input, select {
           ).join('') +
         `</div>`;
 
-    return headerBar + summaryHtml + chartHtml + listHtml;
+    return headerBar + summaryHtml + chartHtml + insightsHtml + listHtml;
   }
 
   function buildCardElectricHtml() {
@@ -4150,19 +4938,35 @@ button, input, select {
     }
 
     const entries = Array.isArray(eData.entries) ? eData.entries : [];
-    const mainItem = entries.find(x => /剩余电量|剩余电费|可用电量|电费余额|剩余金额|电量|余额|金额/.test(x.k))
-      || entries.find(x => /\d/.test(x.v))
-      || entries[0]
-      || { k: '电费状态', v: '--' };
+    const parsed = parseElectricValue(entries);
+    const mainItem = parsed.item || { k: '电费状态', v: '--' };
+    const forecast = parsed.val != null ? calcElectricForecast(eData.room || state.electricRoom, parsed.val, parsed.unit) : null;
+
+    let forecastHtml = '';
+    if (forecast) {
+      const daysTxt = forecast.daysLeft < 1 ? '不足 1 天' : `约 ${Math.round(forecast.daysLeft)} 天`;
+      forecastHtml = `<div class="elec-forecast tnum">日均耗电 ${forecast.daily.toFixed(1)} ${esc(forecast.unit)} · 预计还可用 ${esc(daysTxt)}</div>`;
+    } else if (parsed.val != null) {
+      forecastHtml = `<div class="elec-forecast">已记录本次读数，后续刷新将自动估算可用天数</div>`;
+    }
+
+    let alertHtml = '';
+    if (parsed.val != null && parsed.val <= 10) {
+      alertHtml = `<div class="elec-alert danger">${ICONS.alert}<span>电量告急 · 仅剩 ${parsed.val.toFixed(1)} ${esc(parsed.unit)}，建议尽快充值防断电</span></div>`;
+    } else if (parsed.val != null && parsed.val <= 20) {
+      alertHtml = `<div class="elec-alert warn">${ICONS.alert}<span>电量偏低 · 剩余 ${parsed.val.toFixed(1)} ${esc(parsed.unit)}，记得及时充值</span></div>`;
+    }
 
     const heroCard = topHead +
         `<div class="elec-val-wrap">` +
           `<div style="min-width:0">` +
             `<div class="elec-val-lbl">${esc(mainItem.k)}</div>` +
             `<div class="elec-val-num tnum">${esc(mainItem.v)}</div>` +
+            forecastHtml +
           `</div>` +
           `<button class="elec-refresh-btn" id="btnDormRefresh" ${state.electricLoading ? 'disabled' : ''}>${state.electricLoading ? '刷新中…' : '刷新电费'}</button>` +
         `</div>` +
+        alertHtml +
       `</div>`;
 
     const detailsCard = entries.length === 0
@@ -4220,11 +5024,16 @@ button, input, select {
         `</div>` +
       `</div>`;
 
+    const elecParsed = state.electricData ? parseElectricValue(state.electricData.entries) : { val: null };
+    const elecLowDot = (elecParsed.val != null && elecParsed.val <= 20)
+      ? `<span class="seg-dot ${elecParsed.val <= 10 ? 'danger' : ''}"></span>`
+      : '';
+
     const segHtml =
       `<div class="ios-seg seg-3 seg-tight">` +
         `<button class="ios-seg-btn ${state.cardSubTab === 'bills' ? 'active' : ''}" data-csub="bills">交易流水</button>` +
         `<button class="ios-seg-btn ${state.cardSubTab === 'stats' ? 'active' : ''}" data-csub="stats">月度统计</button>` +
-        `<button class="ios-seg-btn ${state.cardSubTab === 'electric' ? 'active' : ''}" data-csub="electric">寝室电费</button>` +
+        `<button class="ios-seg-btn ${state.cardSubTab === 'electric' ? 'active' : ''}" data-csub="electric">寝室电费${elecLowDot}</button>` +
       `</div>`;
 
     let subHtml = '';
@@ -4971,9 +5780,39 @@ button, input, select {
     }
   }
 
+  function hasPendingUpdate() {
+    return Boolean(state.pendingApkManifest || state.otaReadyVersion);
+  }
+
+  function updateSettingsRedDot() {
+    const dot = $('settingsRedDot');
+    if (dot) dot.classList.toggle('hidden', !hasPendingUpdate());
+  }
+
   function renderOtaBanner() {
+    updateSettingsRedDot();
     const slot = $('otaBannerSlot');
     if (!slot) return;
+    if (state.pendingApkManifest && !state.apkBannerDismissed) {
+      const m = state.pendingApkManifest;
+      const verLabel = m.apkVersion ? `v${m.apkVersion}` : `#${m.apkCode || ''}`;
+      const subTxt = (m.apkNotes || m.webNotes || '点击查看更新内容并升级').split('\n')[0];
+      slot.innerHTML =
+        `<div class="ota-banner">` +
+          `<div class="ota-banner-main">` +
+            `<div class="ota-banner-title">发现新版本 ${esc(verLabel)}</div>` +
+            `<div class="ota-banner-sub">${esc(subTxt)}</div>` +
+          `</div>` +
+          `<button class="ota-banner-btn" id="btnOpenApkUpdate">去更新</button>` +
+          `<button class="ota-banner-close" id="btnCloseApkBanner" aria-label="稍后">${ICONS.clear}</button>` +
+        `</div>`;
+      $('btnOpenApkUpdate').onclick = () => openApkUpdateModal(state.pendingApkManifest);
+      $('btnCloseApkBanner').onclick = () => {
+        state.apkBannerDismissed = true;
+        renderOtaBanner();
+      };
+      return;
+    }
     if (!state.otaReadyVersion || state.otaBannerDismissed) {
       slot.innerHTML = '';
       return;
@@ -5047,6 +5886,8 @@ button, input, select {
     $('btnApkLater').onclick = () => closeModal();
     $('btnApkIgnore').onclick = () => {
       if (m.apkCode) Bridge.savePref('ignored_apk_code', String(m.apkCode));
+      state.pendingApkManifest = null;
+      renderOtaBanner();
       closeModal();
       toast('已忽略该版本提醒');
     };
@@ -5099,6 +5940,7 @@ button, input, select {
       return;
     }
     state.checkingUpdate = true;
+    state.lastAutoCheckTs = Date.now();
     state.manualCheckPending = !!manual;
     if (manual) toast('正在检查更新…', 1600);
     try {
@@ -5109,15 +5951,27 @@ button, input, select {
       const m = j.manifest || {};
       const isManual = !!manual || !!state.manualCheckPending;
       if (j.hasApkUpdate) {
+        const apkCodeNum = Number(m.apkCode) || 0;
         const ignored = Number(Bridge.loadPref('ignored_apk_code')) || 0;
+        const lastPromptCode = Number(Bridge.loadPref('last_apk_prompt_code')) || 0;
         const lastPrompt = Number(Bridge.loadPref('last_apk_prompt_ts')) || 0;
-        if (isManual || (Number(m.apkCode) !== ignored && Date.now() - lastPrompt > 86400000)) {
-          if (!isManual) Bridge.savePref('last_apk_prompt_ts', String(Date.now()));
+        if (isManual || apkCodeNum !== ignored) {
+          state.pendingApkManifest = m;
+          state.apkBannerDismissed = false;
+          renderOtaBanner();
+        }
+        const isNewerThanPrompted = apkCodeNum > lastPromptCode;
+        if (isManual || (apkCodeNum !== ignored && (isNewerThanPrompted || Date.now() - lastPrompt > 43200000))) {
+          if (!isManual) {
+            Bridge.savePref('last_apk_prompt_code', String(apkCodeNum));
+            Bridge.savePref('last_apk_prompt_ts', String(Date.now()));
+          }
           openApkUpdateModal(m);
         }
         return;
       }
       if (j.hasWebUpdate && Array.isArray(m.webUrls) && m.webUrls.length > 0) {
+        state.pendingApkManifest = null;
         if (isManual) {
           toast('发现新版界面 ' + (m.webVersion || ('#' + m.webCode)) + '，正在下载…', 3000);
         }
@@ -5132,6 +5986,8 @@ button, input, select {
         if (isManual) toast('新版界面已下载，点击顶部立即生效', 2600);
         return;
       }
+      state.pendingApkManifest = null;
+      renderOtaBanner();
       if (isManual) {
         toast('当前已是最新版本');
       }
@@ -5153,6 +6009,14 @@ button, input, select {
     const meta = Bridge.getUpdateMeta();
     const verText = `v${meta.apkVersion || Bridge.getAppVersion()} (界面 #${meta.webCode || 1})`;
 
+    let updBadgeHtml = '';
+    if (state.pendingApkManifest) {
+      const nv = state.pendingApkManifest.apkVersion ? `v${state.pendingApkManifest.apkVersion}` : '新版本';
+      updBadgeHtml = `<span class="ios-pill danger" style="margin-left:auto;margin-right:6px"><span class="upd-dot-inline"></span>有新版本 ${esc(nv)}</span>`;
+    } else if (state.otaReadyVersion) {
+      updBadgeHtml = `<span class="ios-pill danger" style="margin-left:auto;margin-right:6px"><span class="upd-dot-inline"></span>新版界面已就绪</span>`;
+    }
+
     const html =
       `<div class="sheet-group">` +
         `<div class="sheet-kv-row"><span class="sheet-kv-k">当前学号</span><span class="sheet-kv-v tnum">${esc(sid || '未登录')}</span></div>` +
@@ -5170,7 +6034,7 @@ button, input, select {
         `</div>` +
       `</div>` +
       `<div class="sheet-group">` +
-        `<div class="ios-row ios-row-tap" id="setCheckUpdate"><span style="color:var(--tint);font-size:15.5px;font-weight:500">检查更新</span>${ICONS.chevRight}</div>` +
+        `<div class="ios-row ios-row-tap" id="setCheckUpdate"><span style="color:var(--tint);font-size:15.5px;font-weight:500">检查更新</span>${updBadgeHtml}${ICONS.chevRight}</div>` +
         (meta.usingOta ? `<div class="ios-row ios-row-tap" id="setResetOta"><span style="color:var(--label);font-size:15.5px;font-weight:500">恢复安装包内置界面</span>${ICONS.chevRight}</div>` : '') +
         `<div class="ios-row ios-row-tap" id="setReloginJwc"><span style="color:var(--tint);font-size:15.5px;font-weight:500">重新登录教务（刷验证码）</span>${ICONS.chevRight}</div>` +
         `<div class="ios-row ios-row-tap" id="setSwitchCard"><span style="color:var(--tint);font-size:15.5px;font-weight:500">切换校园卡账号</span>${ICONS.chevRight}</div>` +
@@ -5254,6 +6118,13 @@ button, input, select {
       state.electricData = null;
       state.electricBuildings = null;
       state.electricError = '';
+      state.roomBuildings = {};
+      state.roomBuildingCode = '';
+      state.roomList = null;
+      state.roomError = '';
+      state.roomNeedCas = false;
+      state.roomFloorFilter = 'ALL';
+      state.roomSearch = '';
       closeModal();
       renderAll();
       toast('已清空全部缓存与凭证');
@@ -5508,6 +6379,72 @@ button, input, select {
       renderTopBar();
     }
   }
+
+  async function loadEmptyRooms(buildingCode, showToast) {
+    const code = buildingCode || state.roomBuildingCode;
+    if (!code) return;
+    if (state.roomLoading) return;
+    state.roomLoading = true;
+    state.roomError = '';
+    state.roomNeedCas = false;
+    renderRooms();
+    try {
+      const records = await fetchOneEmptyRooms(code);
+      state.roomList = {
+        buildingCode: code,
+        records,
+        updatedAt: Date.now()
+      };
+      if (showToast) toast('空教室已更新');
+    } catch (e) {
+      state.roomError = e.message || '空教室查询失败';
+      state.roomNeedCas = !!(e && e.needCas);
+      toast(state.roomError);
+    } finally {
+      state.roomLoading = false;
+      renderRooms();
+      renderTopBar();
+    }
+  }
+
+  async function loadEmptyRoomBuildings(campusCode, forceRefresh) {
+    const campus = campusCode || state.roomCampus || '02';
+    if (state.roomLoading) return;
+    state.roomLoading = true;
+    state.roomError = '';
+    state.roomNeedCas = false;
+    renderRooms();
+    try {
+      let buildings = state.roomBuildings[campus];
+      if (!buildings || buildings.length === 0 || forceRefresh) {
+        buildings = await fetchOneBuildings(campus);
+        state.roomBuildings[campus] = buildings;
+      }
+      if (!buildings || buildings.length === 0) {
+        throw new Error('该校区暂无教学楼数据');
+      }
+      const savedCode = state.roomBuildingCode;
+      const picked = buildings.find(b => b.code === savedCode) || buildings[0];
+      state.roomBuildingCode = picked.code;
+      Bridge.savePref('room_building', picked.code);
+      const records = await fetchOneEmptyRooms(picked.code);
+      state.roomList = {
+        buildingCode: picked.code,
+        records,
+        updatedAt: Date.now()
+      };
+      if (forceRefresh) toast('空教室已更新');
+    } catch (e) {
+      state.roomError = e.message || '教学楼列表加载失败';
+      state.roomNeedCas = !!(e && e.needCas);
+      if (forceRefresh) toast(state.roomError);
+    } finally {
+      state.roomLoading = false;
+      renderRooms();
+      renderTopBar();
+    }
+  }
+
   async function syncAllJwc(forceStudentId) {
     if (state.isRefreshing) return;
     state.isRefreshing = true;
@@ -5623,6 +6560,22 @@ button, input, select {
       return;
     }
 
+    if (state.activeTab === 'rooms') {
+      if (state.roomLoading) return;
+      $('btnRefresh').classList.add('spinning');
+      try {
+        if (!state.roomBuildings[state.roomCampus] || !state.roomBuildingCode) {
+          await loadEmptyRoomBuildings(state.roomCampus, true);
+        } else {
+          await loadEmptyRooms(state.roomBuildingCode, true);
+        }
+      } finally {
+        $('btnRefresh').classList.remove('spinning');
+        renderTopBar();
+      }
+      return;
+    }
+
     state.isRefreshing = true;
     $('btnRefresh').classList.add('spinning');
     try {
@@ -5671,7 +6624,14 @@ button, input, select {
     $('mainScroll').scrollTop = 0;
     $('iosNavbar').classList.remove('stuck');
 
-    if (tabId === 'card' && (Bridge.loadHxToken() || Store.getHxPwd())) {
+    if (tabId === 'rooms') {
+      const buildings = state.roomBuildings[state.roomCampus];
+      if (!buildings || buildings.length === 0) {
+        loadEmptyRoomBuildings(state.roomCampus, false);
+      } else if (!state.roomList || state.roomList.buildingCode !== state.roomBuildingCode) {
+        loadEmptyRooms(state.roomBuildingCode || buildings[0].code, false);
+      }
+    } else if (tabId === 'card' && (Bridge.loadHxToken() || Store.getHxPwd())) {
       if (!state.cardData) {
         refreshCurrentTab();
       } else if (state.cardSubTab === 'stats' && (!state.statsData || state.statsData.ym !== state.statsMonth)) {
@@ -5686,6 +6646,7 @@ button, input, select {
     renderTopBar();
     renderNav();
     renderSchedule();
+    renderRooms();
     renderGrades();
     renderExams();
     renderCard();
@@ -5731,8 +6692,11 @@ button, input, select {
     state.cardData = Store.getJson('card');
     state.electricRoom = Store.getJson('electric_room');
     state.electricData = Store.getJson('electric_data');
+    state.roomCampus = Bridge.loadPref('room_campus') || '02';
+    state.roomBuildingCode = Bridge.loadPref('room_building') || '';
 
     renderAll();
+    updateSettingsRedDot();
     Bridge.markWebReady();
 
     const mainEl = $('mainScroll');
@@ -5753,6 +6717,11 @@ button, input, select {
     }
     if (hasNative) {
       setTimeout(() => checkAppUpdate(false), 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && !state.checkingUpdate && Date.now() - state.lastAutoCheckTs > 300000) {
+          setTimeout(() => checkAppUpdate(false), 600);
+        }
+      });
     }
   }
 
