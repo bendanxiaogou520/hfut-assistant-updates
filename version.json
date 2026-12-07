@@ -1,0 +1,24 @@
+{
+    "schema":  1,
+    "updatedAt":  "2026-12-07T17:31:27+08:00",
+    "apkCode":  13,
+    "apkVersion":  "1.8.0",
+    "apkNotes":  "",
+    "apkSha256":  "",
+    "apkSize":  0,
+    "apkUrls":  {
+
+                },
+    "minApkCode":  10,
+    "webCode":  1,
+    "webVersion":  "1.8.0.1",
+    "webNotes":  "修复校园卡刷新报错「越权操作（无该认证方式）」：适配慧新易校关闭旧版密码直登，改为复用统一身份认证（CAS OAuth2）免密静默换票，无需另输校园卡密码",
+    "webSha256":  "cfd03c52d6cf01e6065e304e473605f5b9a38f04cb4b4c633293b98edb1305ea",
+    "webUrls":  [
+                    "https://gh-proxy.org/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
+                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-1/web/index.html",
+                    "https://gh-proxy.com/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
+                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-1/web/index.html",
+                    "https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html"
+                ]
+}
