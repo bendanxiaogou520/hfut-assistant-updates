@@ -1,6 +1,6 @@
 {
     "schema":  1,
-    "updatedAt":  "2026-12-07T23:34:30+08:00",
+    "updatedAt":  "2026-12-07T23:38:40+08:00",
     "apkCode":  13,
     "apkVersion":  "1.8.0",
     "apkNotes":  "v1.8.0 大版本更新：\n1. 新增「空教室」实时查询（支持翡翠湖/屯溪路/宣城按教学楼与楼层筛选，复用教务统一认证免二次登录）\n2. 校园卡月度统计新增 Apple Health 风格「干饭与消费洞察」\n3. 寝室电费新增「预计可用天数」与低电量红/橙预警\n4. 新增右上角设置更新红点与检查更新新版本提示，优化后台切回自动检查",
@@ -12,15 +12,15 @@
                     "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.8.0/hfut-assistant-v1.8.0.apk"
                 ],
     "minApkCode":  10,
-    "webCode":  15,
-    "webVersion":  "1.8.0.15",
-    "webNotes":  "支持解析慧新易校「收费项目」HTML 页面自动提取最新合肥校区电费编号",
-    "webSha256":  "11a41c5e4d0c89b1517602649b60041b1385c4224728893d64440a62f532c696",
+    "webCode":  16,
+    "webVersion":  "1.8.0.16",
+    "webNotes":  "增强合肥校区电费项目编号三段式自动探测（解析收费页 AJAX、应用列表与候选编号试探）",
+    "webSha256":  "536a8e2644819beccef796b5c5334b432cffe0e2f5d247621bd0f8efac258111",
     "webUrls":  [
                     "https://gh-proxy.org/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-15/web/index.html",
+                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-16/web/index.html",
                     "https://gh-proxy.com/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-15/web/index.html",
+                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-16/web/index.html",
                     "https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html"
                 ]
 }
