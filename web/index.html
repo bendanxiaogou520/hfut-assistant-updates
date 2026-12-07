@@ -3323,26 +3323,58 @@ button, input, select {
   }
 
   async function hxCasSilentLogin() {
-    const redirectUri = `${HX}/berserker-auth/cas/oauth2url?oauth2url=${HX}/berserker-base/redirect`;
-    const oauthUrl = `${CAS}/cas/oauth2.0/authorize?response_type=code&client_id=Hfut2023Ydfwpt&redirect_uri=${encodeURIComponent(redirectUri)}`;
+    const redirectUris = [
+      `${HX}/berserker-auth/cas/oauth2url?oauth2url=${HX}/berserker-base/redirect`,
+      `${HX}/berserker-auth/cas/oauth2url?oauth2url=${HX}/berserker-base/redirect?appId=24&type=app`
+    ];
+    const safeUrlTag = (u) => {
+      try {
+        const parsed = new URL(u);
+        return parsed.host + parsed.pathname;
+      } catch (e) {
+        return String(u || '').split('?')[0].split('#')[0].slice(0, 60);
+      }
+    };
+    const summarizeBody = (b) => {
+      const raw = String(b || '').trim();
+      if (!raw) return 'empty';
+      if (raw.startsWith('{') || raw.startsWith('[')) {
+        return raw.slice(0, 120);
+      }
+      const tm = raw.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+      const title = tm ? tm[1].replace(/\s+/g, ' ').trim() : '';
+      const plain = raw.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 80);
+      return (title ? `title=${title};` : '') + (plain || 'html');
+    };
+
     const logs = [];
     let casExpired = false;
 
-    for (let attempt = 0; attempt < 2; attempt++) {
-      let curUrl = oauthUrl;
+    for (let attempt = 0; attempt < redirectUris.length; attempt++) {
+      let curUrl = `${CAS}/cas/oauth2.0/authorize?response_type=code&client_id=Hfut2023Ydfwpt&redirect_uri=${encodeURIComponent(redirectUris[attempt])}`;
       for (let hop = 0; hop < 8; hop++) {
         const res = await Bridge.fetch(curUrl);
-        logs.push(`a${attempt}h${hop}=${res.code}`);
+        let stepLog = `a${attempt}h${hop}=${res.code}@${safeUrlTag(curUrl)}`;
         if (res.code < 0 || (res.body && res.body.startsWith('__ERROR__'))) {
-          logs.push((res.body || '').replace('__ERROR__', '').slice(0, 60));
+          logs.push(stepLog + ':' + (res.body || '').replace('__ERROR__', '').slice(0, 60));
           break;
         }
         if ((res.code === 301 || res.code === 302 || res.code === 303 || res.code === 307) &&
             res.body && res.body.startsWith('__LOCATION__')) {
           const loc = res.body.slice('__LOCATION__'.length).trim();
-          if (!loc) break;
+          if (!loc) {
+            logs.push(stepLog + '(emptyLoc)');
+            break;
+          }
           let nextUrl = loc;
           try { nextUrl = new URL(loc, curUrl).href; } catch (e) {}
+          stepLog += `->${safeUrlTag(nextUrl)}`;
+          logs.push(stepLog);
           const m = nextUrl.match(/(?:[?&#]|^)synjones-auth=([^&#\s]+)/i);
           if (m && m[1]) {
             const cleanTok = decodeURIComponent(m[1]).trim().replace(/^bearer\s+/i, '');
@@ -3364,14 +3396,18 @@ button, input, select {
           if (bm && bm[1]) {
             const cleanTok = decodeURIComponent(bm[1]).trim().replace(/^bearer\s+/i, '');
             if (cleanTok) {
+              logs.push(stepLog);
               Bridge.saveHxToken(cleanTok);
               addLog('hxCasSilent', 200, logs.join(' '));
               return cleanTok;
             }
           }
+          logs.push(`${stepLog}(${summarizeBody(res.body)})`);
           if (curUrl.includes('/cas/login') && attempt === 1) {
             casExpired = true;
           }
+        } else {
+          logs.push(stepLog);
         }
         break;
       }

@@ -1,6 +1,6 @@
 {
     "schema":  1,
-    "updatedAt":  "2026-12-07T17:37:13+08:00",
+    "updatedAt":  "2026-12-07T17:44:44+08:00",
     "apkCode":  13,
     "apkVersion":  "1.8.0",
     "apkNotes":  "v1.8.0 大版本更新：\n1. 新增「空教室」实时查询（支持翡翠湖/屯溪路/宣城按教学楼与楼层筛选，复用教务统一认证免二次登录）\n2. 校园卡月度统计新增 Apple Health 风格「干饭与消费洞察」\n3. 寝室电费新增「预计可用天数」与低电量红/橙预警\n4. 新增右上角设置更新红点与检查更新新版本提示，优化后台切回自动检查",
@@ -12,15 +12,15 @@
                     "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.8.0/hfut-assistant-v1.8.0.apk"
                 ],
     "minApkCode":  10,
-    "webCode":  10,
-    "webVersion":  "1.8.0.10",
-    "webNotes":  "修复校园卡刷新报错「越权操作（无该认证方式）」：适配慧新易校关闭旧版密码直登，改为复用统一身份认证（CAS OAuth2）免密静默换票，无需另输校园卡密码",
-    "webSha256":  "cfd03c52d6cf01e6065e304e473605f5b9a38f04cb4b4c633293b98edb1305ea",
+    "webCode":  11,
+    "webVersion":  "1.8.0.11",
+    "webNotes":  "优化校园卡统一认证跳转参数并增强诊断日志",
+    "webSha256":  "bfb42e6f2135a5a0cde8429140cf6b6d497b115bce6722ddbaccfd35b1fc134e",
     "webUrls":  [
                     "https://gh-proxy.org/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-10/web/index.html",
+                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-11/web/index.html",
                     "https://gh-proxy.com/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-10/web/index.html",
+                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-11/web/index.html",
                     "https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html"
                 ]
 }
