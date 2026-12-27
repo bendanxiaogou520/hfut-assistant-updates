@@ -1,26 +1,26 @@
 {
     "schema":  1,
-    "updatedAt":  "2026-12-26T23:51:46+08:00",
-    "apkCode":  13,
-    "apkVersion":  "1.8.0",
-    "apkNotes":  "v1.8.0 大版本更新：\n1. 新增「空教室」实时查询（支持翡翠湖/屯溪路/宣城按教学楼与楼层筛选，复用教务统一认证免二次登录）\n2. 校园卡月度统计新增 Apple Health 风格「干饭与消费洞察」\n3. 寝室电费新增「预计可用天数」与低电量红/橙预警\n4. 新增右上角设置更新红点与检查更新新版本提示，优化后台切回自动检查",
-    "apkSha256":  "f3c8c86cbad5e1049f8e18c266e7f08c7cb912a5e0c4cbfa79c35d7d51e26e8a",
-    "apkSize":  2473972,
+    "updatedAt":  "2026-12-27T22:26:25+08:00",
+    "apkCode":  14,
+    "apkVersion":  "1.8.1",
+    "apkNotes":  "v1.8.1 正式版更新：\n1. 彻底修复空教室显示全部教室的 Bug：切换为合工大教务移动端真实占用接口，支持未来 7 天与节次筛选、「仅看空闲/全部教室」切换及点击查看全天占用明细\n2. 自动复用教务会话读取教务移动端隐藏密码，免手动输入\n3. 集成近期校园卡安全键盘登录、合肥校区电费接口修复与个人档案密码本\n4. 启用 R8 代码与资源瘦身，安装包仅 536 KB",
+    "apkSha256":  "0f1ed47f93d87604497fbe2b0f7c4e5bf2cd5c8bf21015a8b1fe92585638fe74",
+    "apkSize":  548755,
     "apkUrls":  [
-                    "https://gh-proxy.org/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.8.0/hfut-assistant-v1.8.0.apk",
-                    "https://gh-proxy.com/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.8.0/hfut-assistant-v1.8.0.apk",
-                    "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.8.0/hfut-assistant-v1.8.0.apk"
+                    "https://gh-proxy.org/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.8.1/hfut-assistant-v1.8.1.apk",
+                    "https://gh-proxy.com/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.8.1/hfut-assistant-v1.8.1.apk",
+                    "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.8.1/hfut-assistant-v1.8.1.apk"
                 ],
     "minApkCode":  10,
-    "webCode":  19,
-    "webVersion":  "1.8.0.19",
-    "webNotes":  "修复空教室登录密码不匹配：自动复用教务会话从 /my/account 获取教务移动端密码（默认 Hfut@#$%+身份证后6位），真正无感登录",
+    "webCode":  20,
+    "webVersion":  "1.8.1.20",
+    "webNotes":  "v1.8.1 同步基线界面（含真·空教室查询与自动获取教务密码）",
     "webSha256":  "31832e391ab9231fb8727712e26a513d7c589a51c0c94c4a4a73d7422a07bfe2",
     "webUrls":  [
                     "https://gh-proxy.org/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-19/web/index.html",
+                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-20/web/index.html",
                     "https://gh-proxy.com/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-19/web/index.html",
+                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-20/web/index.html",
                     "https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html"
                 ]
 }
