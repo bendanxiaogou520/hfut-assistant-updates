@@ -1,26 +1,25 @@
 {
     "schema":  1,
-    "updatedAt":  "2026-12-28T10:42:46+08:00",
-    "apkCode":  15,
-    "apkVersion":  "1.9.0",
-    "apkNotes":  "v1.9.0 正式版更新：\n1. 彻底移除内置个人工训/实验课表，保持纯净通用课表体验（仍支持长按空白格/课程自由增删自定义日程）\n2. 成绩页新增「GPA 模拟计算器」：支持自由增减模拟课程或微调现有课程成绩与学分，实时预览加权 GPA 与总学分变化\n3. 新增「今日课表」桌面小组件（4×2）：桌面一眼查看今日课程、节次、时间与教室，支持点击刷新与直达 App\n4. 新增「一键写入系统日历」：支持将当前学期课表批量同步至手机系统日历（自动去重与课前提醒）\n5. 新增只读 HubContentProvider（本地安全共享课表数据），R8 瘦身正式签名安装包仅 552 KB",
-    "apkSha256":  "44c3da1f1b79a2d4e27d7b3cd0425a4512e1789597022a40948b94783e7578a6",
-    "apkSize":  565212,
+    "updatedAt":  "2026-12-30T23:41:52+08:00",
+    "apkCode":  16,
+    "apkVersion":  "1.9.1",
+    "apkNotes":  "v1.9.1 稳定性加固版：\n1. 新增全学期课表快照，跨 0 点未打开 App 时桌面小组件也能自动推算当天剩余课程，不再误报今日无课\n2. 修复 App 被杀后台后点击桌面小组件冷启动无法直达课表页的问题\n3. 修复系统日历导入账户选择逻辑，优先写入可见日历，并改为先插新日程再清理旧日程防失败清空\n4. 补齐日历权限防重入与 OTA 热更新原子替换保护，收敛正式包 WebView 调试权限",
+    "apkSha256":  "14557733e97389043cacabe706603040ff796824fa0a4995a97b466ccb6ab00a",
+    "apkSize":  569385,
     "apkUrls":  [
-                    "https://gh-proxy.org/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.0/hfut-assistant-v1.9.0.apk",
-                    "https://gh-proxy.com/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.0/hfut-assistant-v1.9.0.apk",
-                    "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.0/hfut-assistant-v1.9.0.apk"
+                    "https://gh-proxy.org/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.1/hfut-assistant-v1.9.1.apk",
+                    "https://gh-proxy.com/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.1/hfut-assistant-v1.9.1.apk",
+                    "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.1/hfut-assistant-v1.9.1.apk"
                 ],
     "minApkCode":  10,
-    "webCode":  21,
-    "webVersion":  "1.9.0.21",
-    "webNotes":  "v1.9.0 同步基线界面（移除内置个人课表、新增 GPA 模拟器、桌面小组件同步与一键写入系统日历）",
-    "webSha256":  "523b34d1f5a6592dee6026b1c96f2ddf9748f8a16f376dd91fe8b5e551e4263a",
+    "webCode":  22,
+    "webVersion":  "1.9.1.22",
+    "webNotes":  "v1.9.1 配套界面更新：课表同步附带全学期快照，支撑跨日小组件与启动器精准推算当天课程",
+    "webSha256":  "6e445d3fa933a83d8887c1b53aff681295a3e6ac0a9162f8143755b6ee1b5fec",
     "webUrls":  [
                     "https://gh-proxy.org/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-21/web/index.html",
-                    "https://gh-proxy.com/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-21/web/index.html",
+                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-22/web/index.html",
+                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-22/web/index.html",
                     "https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html"
                 ]
 }
