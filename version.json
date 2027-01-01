@@ -1,26 +1,26 @@
 {
     "schema":  1,
-    "updatedAt":  "2027-01-01T17:33:10+08:00",
-    "apkCode":  17,
-    "apkVersion":  "1.9.2",
-    "apkNotes":  "v1.9.2 深水区稳定性加固版：\n1. 拆分教务网络与后台下载线程池，避免弱网/更新下载阻塞登录与课表刷新\n2. 修复跨学期与跨周课表周次错位，翻看历史学期不再污染桌面小组件\n3. 系统日历导入去重并兼容清理旧版课表事件，异常自动回滚防双份残留\n4. 增强 OTA 热更新完整性校验与回滚安全，修复 WebView 退出泄漏",
-    "apkSha256":  "7111f903e26de8cd122c11017c229cdbb207ccaa25d83a30f7082c6ff31f4a02",
-    "apkSize":  570973,
+    "updatedAt":  "2027-01-01T17:46:00+08:00",
+    "apkCode":  18,
+    "apkVersion":  "1.9.3",
+    "apkNotes":  "v1.9.3 深水区稳定性加固版：\n1. 拆分教务网络与后台下载线程池，避免弱网/更新下载阻塞登录与课表刷新\n2. 修复跨学期与跨周课表周次错位，翻看历史学期不再污染桌面小组件\n3. 系统日历导入去重并兼容清理旧版课表事件，异常自动回滚防双份残留\n4. 增强 OTA 热更新完整性校验与回滚安全，修复 WebView 退出泄漏",
+    "apkSha256":  "9b211a5aa17bec8e8900186f902c4c43d8e136873b8f9df408c0633857c04134",
+    "apkSize":  573865,
     "apkUrls":  [
-                    "https://gh-proxy.org/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.2/hfut-assistant-v1.9.2.apk",
-                    "https://gh-proxy.com/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.2/hfut-assistant-v1.9.2.apk",
-                    "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.2/hfut-assistant-v1.9.2.apk"
+                    "https://gh-proxy.org/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.3/hfut-assistant-v1.9.3.apk",
+                    "https://gh-proxy.com/https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.3/hfut-assistant-v1.9.3.apk",
+                    "https://github.com/bendanxiaogou520/hfut-assistant-updates/releases/download/v1.9.3/hfut-assistant-v1.9.3.apk"
                 ],
     "minApkCode":  10,
-    "webCode":  23,
-    "webVersion":  "1.9.2.23",
-    "webNotes":  "v1.9.2 配套界面更新：修复跨周/跨学期课表计算错位，翻看历史学期不再污染桌面小组件",
-    "webSha256":  "287fc86d7a7c5afb57f98d076379dd8c5ce9e6d265de738becaa815d8a4e796f",
+    "webCode":  24,
+    "webVersion":  "1.9.3.24",
+    "webNotes":  "v1.9.3 配套界面更新：修复跨周/跨学期课表计算错位，翻看历史学期不再污染桌面小组件",
+    "webSha256":  "06c98a2de121898cb319476ccda846877b7bb35be05286c5ba4a4894d63ca996",
     "webUrls":  [
                     "https://gh-proxy.org/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-23/web/index.html",
+                    "https://cdn.jsdmirror.com/gh/bendanxiaogou520/hfut-assistant-updates@web-24/web/index.html",
                     "https://gh-proxy.com/https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html",
-                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-23/web/index.html",
+                    "https://fastly.jsdelivr.net/gh/bendanxiaogou520/hfut-assistant-updates@web-24/web/index.html",
                     "https://raw.githubusercontent.com/bendanxiaogou520/hfut-assistant-updates/main/web/index.html"
                 ]
 }
